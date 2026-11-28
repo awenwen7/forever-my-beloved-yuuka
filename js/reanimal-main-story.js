@@ -75,6 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
    
 
 
+
 /* =========================================
    03. ADVENTURE COLLECTION
 ========================================= */
@@ -183,14 +184,14 @@ const adventure = [
         type: "image",
         file: "main-story15.webp",
         chapter: null,
-        note: ""
+        note: "頑張り中"
     },
 
     {
         type: "video",
         file: "main-story16.mp4",
         chapter: null,
-        note: "気持ち悪い！？！？！？？！？！？！？！？！？！"
+        note: "何！？何！？何！？気持ち悪い！？！？！？？！？！？！？！？！？！"
     },
 
     {
@@ -267,42 +268,42 @@ const adventure = [
         type: "image",
         file: "main-story27.webp",
         chapter: null,
-        note: ""
+        note: "このパイプはどこにつながっているんだろう"
     },
 
     {
         type: "image",
         file: "main-story28.webp",
         chapter: null,
-        note: ""
+        note: "(船の操縦って難しい)"
     },
 
     {
         type: "image",
         file: "main-story29.webp",
         chapter: null,
-        note: ""
+        note: "怠け者の仲間たち"
     },
 
     {
         type: "image",
         file: "main-story30.webp",
         chapter: null,
-        note: ""
+        note: "ダイビング体験"
     },
 
     {
         type: "image",
         file: "main-story31.webp",
         chapter: null,
-        note: ""
+        note: "優花とふたりで眼科医になった"
     },
 
     {
         type: "image",
         file: "main-story32.webp",
         chapter: null,
-        note: ""
+        note: "水中の世界は怖い"
     },
 
     {
@@ -316,7 +317,7 @@ const adventure = [
         type: "image",
         file: "main-story34.webp",
         chapter: null,
-        note: ""
+        note: "大丈夫...？"
     },
 
     {
@@ -330,7 +331,7 @@ const adventure = [
         type: "image",
         file: "main-story36.webp",
         chapter: null,
-        note: ""
+        note: "仲間がひとり減っちゃった...(｡•´-•`｡)"
     },
 
     {
