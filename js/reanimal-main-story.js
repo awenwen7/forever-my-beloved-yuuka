@@ -121,7 +121,7 @@ const adventure = [
         type: "image",
         file: "main-story06.webp",
         chapter: null,
-        note: "人の皮をかぶった怪物にびっくりして、優花を置いて逃げちゃった(´;ω;`)"
+        note: "人の皮をかぶった怪物にびっくりして、優花優花を置いて逃げちゃった(´;ω;`)"
     },
 
     {
@@ -233,14 +233,14 @@ const adventure = [
         type: "video",
         file: "main-story22.mp4",
         chapter: null,
-        note: "優花バイバイ。･ﾟ･(つд`ﾟ)･ﾟ･"
+        note: "優花優花バイバイ。･ﾟ･(つд`ﾟ)･ﾟ･"
     },
 
     {
         type: "image",
         file: "main-story23.webp",
         chapter: null,
-        note: "(ᐢ.ˬ.ᐢ₎"
+        note: "₍ᐢ.ˬ.ᐢ₎"
     },
 
     {
@@ -296,7 +296,7 @@ const adventure = [
         type: "image",
         file: "main-story31.webp",
         chapter: null,
-        note: "優花とふたりで眼科医になった"
+        note: "優花優花とふたりで眼科医になった"
     },
 
     {
@@ -324,7 +324,7 @@ const adventure = [
         type: "image",
         file: "main-story35.webp",
         chapter: null,
-        note: "ずっとずっと優花のそばにいるよ"
+        note: "ずっとずっと優花優花のそばにいるよ"
     },
 
     {
