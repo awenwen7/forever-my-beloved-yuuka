@@ -74,6 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
    
 
+
 /* =========================================
    03. ADVENTURE COLLECTION
 ========================================= */
@@ -84,7 +85,7 @@ const adventure = [
         type: "image",
         file: "main-story01.webp",
         chapter: null,
-        note: ""
+        note: "ずっと楽しみにしていたゲーム"
     },
 
     {
@@ -98,35 +99,35 @@ const adventure = [
         type: "image",
         file: "main-story03.webp",
         chapter: null,
-        note: ""
+        note: "敵？仲間？"
     },
 
     {
         type: "image",
         file: "main-story04.webp",
         chapter: null,
-        note: ""
+        note: "この先には何が待っているんだろう"
     },
 
     {
         type: "image",
         file: "main-story05.webp",
         chapter: null,
-        note: ""
+        note: "休憩タイム(,,ᴗ ᴗ,,) ⁾⁾"
     },
 
     {
         type: "image",
         file: "main-story06.webp",
         chapter: null,
-        note: "人の皮をかぶった怪物にびっくりして、優花優花を置いて逃げちゃった(´;ω;`)"
+        note: "人の皮をかぶった怪物にびっくりして、優花を置いて逃げちゃった(´;ω;`)"
     },
 
     {
         type: "image",
         file: "main-story07.webp",
         chapter: null,
-        note: ""
+        note: "人の皮をかぶった怪物...(・`ω´・)"
     },
 
     {
@@ -140,7 +141,7 @@ const adventure = [
         type: "image",
         file: "main-story09.webp",
         chapter: null,
-        note: ""
+        note: "怖くて先に進めない"
     },
 
     {
@@ -161,14 +162,14 @@ const adventure = [
         type: "image",
         file: "main-story12.webp",
         chapter: null,
-        note: ""
+        note: "(｡•(oo)•｡)"
     },
 
     {
         type: "video",
         file: "main-story13.mp4",
         chapter: null,
-        note: "楽しい滑り台ε٩(๑> ᵕ <)۶з"
+        note: "楽しい滑り台ε٩(๑> ₃ᵕ <)۶з"
     },
 
     {
@@ -189,7 +190,7 @@ const adventure = [
         type: "video",
         file: "main-story16.mp4",
         chapter: null,
-        note: "何！？何！？何！？気持ち悪い！？！？！？？！？！？！？！？！？！"
+        note: "気持ち悪い！？！？！？？！？！？！？！？！？！"
     },
 
     {
@@ -217,21 +218,21 @@ const adventure = [
         type: "image",
         file: "main-story20.webp",
         chapter: null,
-        note: ""
+        note: "(バス待ち中...|ू•ω•` )"
     },
 
     {
         type: "image",
         file: "main-story21.webp",
         chapter: null,
-        note: ""
+        note: "学校"
     },
 
     {
         type: "video",
         file: "main-story22.mp4",
         chapter: null,
-        note: "優花優花バイバイ。･ﾟ･(つд`ﾟ)･ﾟ･"
+        note: "優花バイバイ。･ﾟ･(つд`ﾟ)･ﾟ･"
     },
 
     {
@@ -252,14 +253,14 @@ const adventure = [
         type: "video",
         file: "main-story25.mp4",
         chapter: null,
-        note: ""
+        note: "優花優花!!!"
     },
 
     {
         type: "image",
         file: "main-story26.webp",
         chapter: null,
-        note: ""
+        note: "目的地はどこなんだろう"
     },
 
     {
@@ -322,7 +323,7 @@ const adventure = [
         type: "image",
         file: "main-story35.webp",
         chapter: null,
-        note: "ずっとずっと優花優花のそばにいるよ"
+        note: "ずっとずっと優花のそばにいるよ"
     },
 
     {
@@ -336,7 +337,7 @@ const adventure = [
         type: "image",
         file: "main-story37.webp",
         chapter: null,
-        note: ""
+        note: "ふたりきりになっちゃった"
     },
 
     {
@@ -350,7 +351,7 @@ const adventure = [
         type: "image",
         file: "main-story39.webp",
         chapter: null,
-        note: ""
+        note: "邪魔したくないひととき"
     },
 
     {
@@ -364,28 +365,28 @@ const adventure = [
         type: "image",
         file: "main-story41.webp",
         chapter: null,
-        note: "どんなに怖い場面でも、優花優花がそばにいてくれたら怖くないよ"
+        note: "どんなに怖い場面でも、優花がそばにいてくれたら怖くないよ"
     },
 
     {
         type: "video",
         file: "main-story42.mp4",
         chapter: null,
-        note: ""
+        note: "バイバイ!!!"
     },
 
     {
         type: "image",
         file: "main-story43.webp",
         chapter: null,
-        note: "真っ赤なスカート…"
+        note: "真っ赤なスカート..."
     },
 
     {
         type: "image",
         file: "main-story44.webp",
         chapter: null,
-        note: "そんなことしないで…"
+        note: "そんなことしないで"
     },
 
     {
@@ -396,6 +397,7 @@ const adventure = [
     }
 
 ];
+
 
 
     /* =========================================
