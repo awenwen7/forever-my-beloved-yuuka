@@ -73,6 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
    
+
 /* =========================================
    03. ADVENTURE COLLECTION
 ========================================= */
@@ -90,7 +91,7 @@ const adventure = [
         type: "image",
         file: "main-story02.webp",
         chapter: null,
-        note: "可愛的貓頭鷹"
+        note: "かわいいフクロウ"
     },
 
     {
@@ -118,7 +119,7 @@ const adventure = [
         type: "image",
         file: "main-story06.webp",
         chapter: null,
-        note: "被人皮怪物嚇到，丟下優花跑走了(´;ω;`)"
+        note: "人の皮をかぶった怪物にびっくりして、優花優花を置いて逃げちゃった(´;ω;`)"
     },
 
     {
@@ -132,7 +133,7 @@ const adventure = [
         type: "video",
         file: "main-story08.mp4",
         chapter: null,
-        note: "（蹦蹦跳跳⁽⁽ (♡ˊᵕˋ♡) ⁾⁾）"
+        note: "（ぴょんぴょん⁽⁽ (♡ˊᵕˋ♡) ⁾⁾）"
     },
 
     {
@@ -146,14 +147,14 @@ const adventure = [
         type: "video",
         file: "main-story10.mp4",
         chapter: null,
-        note: "好恐怖好恐怖好恐怖！！？"
+        note: "怖い怖い怖い！！？"
     },
 
     {
         type: "image",
         file: "main-story11.webp",
         chapter: null,
-        note: "手(♡˙︶˙♡)"
+        note: "おてて(♡˙︶˙♡)"
     },
 
     {
@@ -167,7 +168,7 @@ const adventure = [
         type: "video",
         file: "main-story13.mp4",
         chapter: null,
-        note: "好玩的溜滑梯ε٩(๑> ₃ᵕ <)۶з"
+        note: "楽しい滑り台ε٩(๑> ᵕ <)۶з"
     },
 
     {
@@ -188,28 +189,28 @@ const adventure = [
         type: "video",
         file: "main-story16.mp4",
         chapter: null,
-        note: "好噁心！？！？！？？！？！？！？！？！？！"
+        note: "気持ち悪い！？！？！？？！？！？！？！？！？！"
     },
 
     {
         type: "video",
         file: "main-story17.mp4",
         chapter: null,
-        note: "帥氣的優花優花♡♡♡"
+        note: "かっこいい優花優花♡♡♡"
     },
 
     {
         type: "image",
         file: "main-story18.webp",
         chapter: null,
-        note: "✿想一直在這片美麗的花田✿"
+        note: "✿ずっとこの綺麗なお花畑にいたい✿"
     },
 
     {
         type: "image",
         file: "main-story19.webp",
         chapter: null,
-        note: "雨夜"
+        note: "雨の夜"
     },
 
     {
@@ -230,7 +231,7 @@ const adventure = [
         type: "video",
         file: "main-story22.mp4",
         chapter: null,
-        note: "優花掰掰。･ﾟ･(つд`ﾟ)･ﾟ･"
+        note: "優花優花バイバイ。･ﾟ･(つд`ﾟ)･ﾟ･"
     },
 
     {
@@ -307,7 +308,7 @@ const adventure = [
         type: "image",
         file: "main-story33.webp",
         chapter: null,
-        note: "少見的月亮 ☽"
+        note: "珍しいお月さま ☽"
     },
 
     {
@@ -321,7 +322,7 @@ const adventure = [
         type: "image",
         file: "main-story35.webp",
         chapter: null,
-        note: "一直一直在優花身邊喔"
+        note: "ずっとずっと優花優花のそばにいるよ"
     },
 
     {
@@ -356,14 +357,14 @@ const adventure = [
         type: "video",
         file: "main-story40.mp4",
         chapter: null,
-        note: "好想一直這樣聽著這首溫柔的鋼琴聲吧"
+        note: "ずっとこうして、この優しいピアノの音色を聴いていたいな"
     },
 
     {
         type: "image",
         file: "main-story41.webp",
         chapter: null,
-        note: "可怕的場景只要你在身邊我就不害怕"
+        note: "どんなに怖い場面でも、優花優花がそばにいてくれたら怖くないよ"
     },
 
     {
@@ -377,14 +378,14 @@ const adventure = [
         type: "image",
         file: "main-story43.webp",
         chapter: null,
-        note: "鮮紅的裙子..."
+        note: "真っ赤なスカート…"
     },
 
     {
         type: "image",
         file: "main-story44.webp",
         chapter: null,
-        note: "不要那樣做"
+        note: "そんなことしないで…"
     },
 
     {
@@ -395,7 +396,6 @@ const adventure = [
     }
 
 ];
-
 
 
     /* =========================================
