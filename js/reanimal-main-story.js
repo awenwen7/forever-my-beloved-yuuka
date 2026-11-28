@@ -189,7 +189,7 @@ const adventure = [
         type: "video",
         file: "main-story16.mp4",
         chapter: null,
-        note: "気持ち悪い！？！？！？？！？！？！？！？！？！"
+        note: "何！？何！？何！？気持ち悪い！？！？！？？！？！？！？！？！？！"
     },
 
     {
