@@ -626,7 +626,8 @@ button {
 
 .modal-photo {
     width: 100%;
-    height: 240px;
+    height: auto;
+    aspect-ratio: 2 / 1;
     display: block;
     object-fit: cover;
     background: var(--surface-blue);
@@ -895,9 +896,6 @@ button {
         font-size: 19px;
     }
 
-    .modal-photo {
-        height: 195px;
-    }
 }
 
 @media (max-width:600px) {
