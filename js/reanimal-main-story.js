@@ -72,328 +72,330 @@ document.addEventListener("DOMContentLoaded", () => {
     ];
 
 
-    /* =========================================
-       03. ADVENTURE COLLECTION
-    ========================================= */
+   
+/* =========================================
+   03. ADVENTURE COLLECTION
+========================================= */
 
-    const adventure = [
+const adventure = [
 
-        {
-            type: "image",
-            file: "main-story01.webp",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "image",
+        file: "main-story01.webp",
+        chapter: null,
+        note: ""
+    },
 
-        {
-            type: "image",
-            file: "main-story02.webp",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "image",
+        file: "main-story02.webp",
+        chapter: null,
+        note: "可愛的貓頭鷹"
+    },
 
-        {
-            type: "image",
-            file: "main-story03.webp",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "image",
+        file: "main-story03.webp",
+        chapter: null,
+        note: ""
+    },
 
-        {
-            type: "image",
-            file: "main-story04.webp",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "image",
+        file: "main-story04.webp",
+        chapter: null,
+        note: ""
+    },
 
-        {
-            type: "image",
-            file: "main-story05.webp",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "image",
+        file: "main-story05.webp",
+        chapter: null,
+        note: ""
+    },
 
-        {
-            type: "image",
-            file: "main-story06.webp",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "image",
+        file: "main-story06.webp",
+        chapter: null,
+        note: "被人皮怪物嚇到，丟下優花跑走了(´;ω;`)"
+    },
 
-        {
-            type: "image",
-            file: "main-story07.webp",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "image",
+        file: "main-story07.webp",
+        chapter: null,
+        note: ""
+    },
 
-        {
-            type: "video",
-            file: "main-story08.mp4",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "video",
+        file: "main-story08.mp4",
+        chapter: null,
+        note: "（蹦蹦跳跳⁽⁽ (♡ˊᵕˋ♡) ⁾⁾）"
+    },
 
-        {
-            type: "image",
-            file: "main-story09.webp",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "image",
+        file: "main-story09.webp",
+        chapter: null,
+        note: ""
+    },
 
-        {
-            type: "video",
-            file: "main-story10.mp4",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "video",
+        file: "main-story10.mp4",
+        chapter: null,
+        note: "好恐怖好恐怖好恐怖！！？"
+    },
 
-        {
-            type: "image",
-            file: "main-story11.webp",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "image",
+        file: "main-story11.webp",
+        chapter: null,
+        note: "手(♡˙︶˙♡)"
+    },
 
-        {
-            type: "image",
-            file: "main-story12.webp",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "image",
+        file: "main-story12.webp",
+        chapter: null,
+        note: ""
+    },
 
-        {
-            type: "video",
-            file: "main-story13.mp4",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "video",
+        file: "main-story13.mp4",
+        chapter: null,
+        note: "好玩的溜滑梯ε٩(๑> ₃ᵕ <)۶з"
+    },
 
-        {
-            type: "image",
-            file: "main-story14.webp",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "image",
+        file: "main-story14.webp",
+        chapter: null,
+        note: "ＧＯＧＯ！"
+    },
 
-        {
-            type: "image",
-            file: "main-story15.webp",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "image",
+        file: "main-story15.webp",
+        chapter: null,
+        note: ""
+    },
 
-        {
-            type: "video",
-            file: "main-story16.mp4",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "video",
+        file: "main-story16.mp4",
+        chapter: null,
+        note: "好噁心！？！？！？？！？！？！？！？！？！"
+    },
 
-        {
-            type: "video",
-            file: "main-story17.mp4",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "video",
+        file: "main-story17.mp4",
+        chapter: null,
+        note: "帥氣的優花優花♡♡♡"
+    },
 
-        {
-            type: "image",
-            file: "main-story18.webp",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "image",
+        file: "main-story18.webp",
+        chapter: null,
+        note: "✿想一直在這片美麗的花田✿"
+    },
 
-        {
-            type: "image",
-            file: "main-story19.webp",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "image",
+        file: "main-story19.webp",
+        chapter: null,
+        note: "雨夜"
+    },
 
-        {
-            type: "image",
-            file: "main-story20.webp",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "image",
+        file: "main-story20.webp",
+        chapter: null,
+        note: ""
+    },
 
-        {
-            type: "image",
-            file: "main-story21.webp",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "image",
+        file: "main-story21.webp",
+        chapter: null,
+        note: ""
+    },
 
-        {
-            type: "video",
-            file: "main-story22.mp4",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "video",
+        file: "main-story22.mp4",
+        chapter: null,
+        note: "優花掰掰。･ﾟ･(つд`ﾟ)･ﾟ･"
+    },
 
-        {
-            type: "image",
-            file: "main-story23.webp",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "image",
+        file: "main-story23.webp",
+        chapter: null,
+        note: "(ᐢ.ˬ.ᐢ₎"
+    },
 
-        {
-            type: "image",
-            file: "main-story24.webp",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "image",
+        file: "main-story24.webp",
+        chapter: null,
+        note: "(｀・ω・´)"
+    },
 
-        {
-            type: "video",
-            file: "main-story25.mp4",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "video",
+        file: "main-story25.mp4",
+        chapter: null,
+        note: ""
+    },
 
-        {
-            type: "image",
-            file: "main-story26.webp",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "image",
+        file: "main-story26.webp",
+        chapter: null,
+        note: ""
+    },
 
-        {
-            type: "image",
-            file: "main-story27.webp",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "image",
+        file: "main-story27.webp",
+        chapter: null,
+        note: ""
+    },
 
-        {
-            type: "image",
-            file: "main-story28.webp",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "image",
+        file: "main-story28.webp",
+        chapter: null,
+        note: ""
+    },
 
-        {
-            type: "image",
-            file: "main-story29.webp",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "image",
+        file: "main-story29.webp",
+        chapter: null,
+        note: ""
+    },
 
-        {
-            type: "image",
-            file: "main-story30.webp",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "image",
+        file: "main-story30.webp",
+        chapter: null,
+        note: ""
+    },
 
-        {
-            type: "image",
-            file: "main-story31.webp",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "image",
+        file: "main-story31.webp",
+        chapter: null,
+        note: ""
+    },
 
-        {
-            type: "image",
-            file: "main-story32.webp",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "image",
+        file: "main-story32.webp",
+        chapter: null,
+        note: ""
+    },
 
-        {
-            type: "image",
-            file: "main-story33.webp",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "image",
+        file: "main-story33.webp",
+        chapter: null,
+        note: "少見的月亮 ☽"
+    },
 
-        {
-            type: "image",
-            file: "main-story34.webp",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "image",
+        file: "main-story34.webp",
+        chapter: null,
+        note: ""
+    },
 
-        {
-            type: "image",
-            file: "main-story35.webp",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "image",
+        file: "main-story35.webp",
+        chapter: null,
+        note: "一直一直在優花身邊喔"
+    },
 
-        {
-            type: "image",
-            file: "main-story36.webp",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "image",
+        file: "main-story36.webp",
+        chapter: null,
+        note: ""
+    },
 
-        {
-            type: "image",
-            file: "main-story37.webp",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "image",
+        file: "main-story37.webp",
+        chapter: null,
+        note: ""
+    },
 
-        {
-            type: "video",
-            file: "main-story38.mp4",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "video",
+        file: "main-story38.mp4",
+        chapter: null,
+        note: "NOOOOO!!!♬"
+    },
 
-        {
-            type: "image",
-            file: "main-story39.webp",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "image",
+        file: "main-story39.webp",
+        chapter: null,
+        note: ""
+    },
 
-        {
-            type: "video",
-            file: "main-story40.mp4",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "video",
+        file: "main-story40.mp4",
+        chapter: null,
+        note: "好想一直這樣聽著這首溫柔的鋼琴聲吧"
+    },
 
-        {
-            type: "image",
-            file: "main-story41.webp",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "image",
+        file: "main-story41.webp",
+        chapter: null,
+        note: "可怕的場景只要你在身邊我就不害怕"
+    },
 
-        {
-            type: "video",
-            file: "main-story42.mp4",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "video",
+        file: "main-story42.mp4",
+        chapter: null,
+        note: ""
+    },
 
-        {
-            type: "image",
-            file: "main-story43.webp",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "image",
+        file: "main-story43.webp",
+        chapter: null,
+        note: "鮮紅的裙子..."
+    },
 
-        {
-            type: "image",
-            file: "main-story44.webp",
-            chapter: null,
-            note: ""
-        },
+    {
+        type: "image",
+        file: "main-story44.webp",
+        chapter: null,
+        note: "不要那樣做"
+    },
 
-        {
-            type: "video",
-            file: "main-story45.mp4",
-            chapter: null,
-            note: ""
-        }
+    {
+        type: "video",
+        file: "main-story45.mp4",
+        chapter: null,
+        note: "REANIMAL"
+    }
 
-    ];
+];
+
 
 
     /* =========================================
