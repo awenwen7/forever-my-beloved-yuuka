@@ -24,15 +24,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
         },
 
-        "dlc": {
+       "dlc": {
 
-            title: "DLC",
-            subtitle: "追加コンテンツ",
-            number: "02",
-            prefix: "artgallery-dlc",
-            count: 0
+    title: "DLC",
+    subtitle: "追加コンテンツ",
+    number: "02",
+    prefix: "artgallery-dlc",
+    count: 6
 
-        }
+}
 
     };
 
