@@ -860,31 +860,58 @@ a:focus-visible {
 ========================================= */
 
 .back-navigation {
-    display: flex;
-    justify-content: center;
+    margin-top: 65px;
+    padding: 45px 0;
 
-    padding: 35px 0 60px;
-    border-top: 1px solid var(--reanimal-border);
+    border-top: 1px solid #252525;
+
+    text-align: center;
 }
 
 .back-link {
     display: inline-flex;
+
     align-items: center;
     justify-content: center;
+
     gap: 12px;
 
+    padding: 14px 25px;
+
+    border: 1px solid var(--reanimal-red);
+
     color: var(--reanimal-red);
-    font-size: 12px;
-    font-weight: 800;
+
+    font-size: 11px;
+    font-weight: 700;
     letter-spacing: 2px;
 
-    transition: opacity 0.3s ease;
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease;
 }
 
-.back-link:hover {
-    opacity: 0.65;
+.back-link i {
+    transition: transform 0.3s ease;
 }
 
+@media (hover: hover) {
+
+    .back-link:hover {
+        background: var(--reanimal-red);
+        color: var(--reanimal-white);
+    }
+
+    .back-link:hover i {
+        transform: translateX(-4px);
+    }
+
+}
+
+.back-link:active {
+    transform: scale(0.96);
+}
 
 /* =========================================
    18. PAGE FOOTER
@@ -1304,15 +1331,15 @@ a:focus-visible {
 
     /* BACK NAVIGATION */
 
-    .back-navigation {
-        padding: 28px 0 40px;
-    }
+.back-navigation {
+    margin-top: 40px;
+    padding: 30px 0;
+}
 
-    .back-link {
-        font-size: 11px;
-        letter-spacing: 1.5px;
-    }
-
+.back-link {
+    font-size: 10px;
+    padding: 12px 20px;
+}
 
     /* FOOTER */
 
