@@ -1,4 +1,31 @@
 (() => {
+  const bgm = document.getElementById('bgm');
+  const bgmToggle = document.getElementById('bgm-toggle');
+
+  if (bgm && bgmToggle) {
+    const syncBgm = () => {
+      bgmToggle.setAttribute('aria-pressed', String(!bgm.paused && !bgm.error));
+    };
+
+    ['play', 'pause', 'ended', 'error'].forEach(event => {
+      bgm.addEventListener(event, syncBgm);
+    });
+
+    bgmToggle.addEventListener('click', async () => {
+      if (bgm.paused) {
+        try {
+          await bgm.play();
+        } catch {
+          syncBgm();
+        }
+      } else {
+        bgm.pause();
+      }
+    });
+
+    syncBgm();
+  }
+
   const albums = [
     {
       name: '春のスケッチ',
