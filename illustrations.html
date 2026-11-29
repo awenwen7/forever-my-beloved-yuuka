@@ -9,60 +9,69 @@
   <link rel="stylesheet" href="css/navigation.css">
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
-<body>
+<body class="illustrations-page">
   <main id="top">
-    <div class="hero">
-      <h1>Illustrations &amp; Gifts</h1>
+   <div class="hero">
+  <p class="album-kicker">Wen &amp; Yuuka</p>
+  <h1>Illustrations &amp; Gifts</h1>
+  <p class="album-subtitle">ふたりで描いた絵と、小さな贈りもの。</p>
+</div>
+
+<section class="shelf" aria-label="画集を選ぶ">
+  <div class="album-stage">
+    <button type="button" class="album-arrow" id="previous-album"
+            aria-controls="album-volumes" aria-label="前の画集">‹</button>
+
+    <div class="volumes" id="album-volumes">
+      <figure class="volume">
+        <button type="button" class="cover" data-volume="spring"
+                data-cover-image="" style="--cover:#B3CA92;--ribbon:#F2DEA2">
+          <span class="label">春のスケッチ</span>
+          <i class="ribbon" aria-hidden="true"></i>
+        </button>
+      </figure>
+      <figure class="volume" hidden>
+        <button type="button" class="cover" data-volume="birthday"
+                data-cover-image="" style="--cover:#F2CA66;--ribbon:#8A654D">
+          <span class="label">誕生日</span>
+          <i class="ribbon" aria-hidden="true"></i>
+        </button>
+      </figure>
+      <figure class="volume" hidden>
+        <button type="button" class="cover" data-volume="winter"
+                data-cover-image="" style="--cover:#9DB5CA;--ribbon:#55768C">
+          <span class="label">冬の思い出</span>
+          <i class="ribbon" aria-hidden="true"></i>
+        </button>
+      </figure>
+      <figure class="volume" hidden>
+        <button type="button" class="cover" data-volume="anniversary"
+                data-cover-image="" style="--cover:#EDC0AD;--ribbon:#776986">
+          <span class="label">記念日</span>
+          <i class="ribbon" aria-hidden="true"></i>
+        </button>
+      </figure>
+      <figure class="volume" hidden>
+        <button type="button" class="cover" data-volume="phone"
+                data-cover-image="" style="--cover:#B5ACCE;--ribbon:#5C7561">
+          <span class="label">スマホで描いた絵</span>
+          <i class="ribbon" aria-hidden="true"></i>
+        </button>
+      </figure>
     </div>
 
-    <section class="shelf" aria-label="画集を選ぶ">
-      <div class="volumes" id="album-volumes">
-        <figure class="volume">
-          <button type="button" class="cover" data-volume="spring"
-                  data-cover-image="" style="--cover:#B3CA92;--ribbon:#F2DEA2">
-            <span class="label">春のスケッチ</span>
-            <i class="ribbon" aria-hidden="true"></i>
-          </button>
-        </figure>
+    <button type="button" class="album-arrow" id="next-album"
+            aria-controls="album-volumes" aria-label="次の画集">›</button>
+  </div>
 
-        <figure class="volume">
-          <button type="button" class="cover" data-volume="birthday"
-                  data-cover-image="" style="--cover:#F2CA66;--ribbon:#8A654D">
-            <span class="label">誕生日</span>
-            <i class="ribbon" aria-hidden="true"></i>
-          </button>
-        </figure>
-
-        <figure class="volume">
-          <button type="button" class="cover" data-volume="winter"
-                  data-cover-image="" style="--cover:#9DB5CA;--ribbon:#55768C">
-            <span class="label">冬の思い出</span>
-            <i class="ribbon" aria-hidden="true"></i>
-          </button>
-        </figure>
-
-        <figure class="volume">
-          <button type="button" class="cover" data-volume="anniversary"
-                  data-cover-image="" style="--cover:#EDC0AD;--ribbon:#776986">
-            <span class="label">記念日</span>
-            <i class="ribbon" aria-hidden="true"></i>
-          </button>
-        </figure>
-      </div>
-
-      <div class="album-controls" role="group" aria-label="画集を選ぶ">
-        <button type="button" class="album-arrow" id="previous-album"
-                aria-label="前の画集" aria-controls="album-volumes">‹</button>
-
-        <button type="button" class="album-dot" aria-label="春のスケッチ"></button>
-        <button type="button" class="album-dot" aria-label="誕生日"></button>
-        <button type="button" class="album-dot" aria-label="冬の思い出"></button>
-        <button type="button" class="album-dot" aria-label="記念日"></button>
-
-        <button type="button" class="album-arrow" id="next-album"
-                aria-label="次の画集" aria-controls="album-volumes">›</button>
-      </div>
-    </section>
+  <div class="album-controls" role="group" aria-label="画集を選ぶ">
+    <button type="button" class="album-dot" aria-label="春のスケッチ"></button>
+    <button type="button" class="album-dot" aria-label="誕生日"></button>
+    <button type="button" class="album-dot" aria-label="冬の思い出"></button>
+    <button type="button" class="album-dot" aria-label="記念日"></button>
+    <button type="button" class="album-dot" aria-label="スマホで描いた絵"></button>
+  </div>
+</section>
 
     <section class="reader" aria-labelledby="volume-title" hidden>
       <div class="reader-head">
