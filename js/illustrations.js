@@ -84,7 +84,7 @@ function turn(direction) {
       shadow.remove();
       return;
     }
-    const t = Math.min(1, (now - start) / 690);
+    const t = Math.min(1, (now - start) / 1050;
     const progress = t * t * (3 - 2 * t);
     const bend = Math.sin(Math.PI * progress);
     let x = hinge;
@@ -117,32 +117,49 @@ function turn(direction) {
 
 const carousel = shelf.querySelector('.volumes');
 const covers = [...carousel.querySelectorAll('.cover')];
-const dots = [...shelf.querySelectorAll('.album-controls button')];
+const dots = [...shelf.querySelectorAll('.album-dot')];
+const previousAlbum = document.getElementById('previous-album');
+const nextAlbum = document.getElementById('next-album');
+let selectedAlbum = 0;
 
 function showAlbumPosition() {
   if (shelf.hidden) return;
+
   const bounds = carousel.getBoundingClientRect();
   const center = bounds.left + bounds.width / 2;
+
   const distance = button => {
-    const item = button.getBoundingClientRect();
-    return Math.abs(item.left + item.width / 2 - center);
+    const rect = button.getBoundingClientRect();
+    return Math.abs(rect.left + rect.width / 2 - center);
   };
-  const selected = covers.reduce((closest, button, index) =>
+
+  selectedAlbum = covers.reduce((closest, button, index) =>
     distance(button) < distance(covers[closest]) ? index : closest, 0);
-  dots.forEach((dot, index) => dot.setAttribute('aria-current', String(index === selected)));
+
+  dots.forEach((dot, index) => {
+    dot.setAttribute('aria-current', String(index === selectedAlbum));
+  });
+
+  previousAlbum.disabled = selectedAlbum === 0;
+  nextAlbum.disabled = selectedAlbum === covers.length - 1;
 }
 
 function slideTo(index) {
   const item = covers[index]?.parentElement;
   if (!item) return;
-  const distance = item.getBoundingClientRect().left - carousel.getBoundingClientRect().left;
+
+  const distance = item.getBoundingClientRect().left
+    - carousel.getBoundingClientRect().left;
+
   carousel.scrollTo({
     left: carousel.scrollLeft + distance + (item.offsetWidth - carousel.clientWidth) / 2,
     behavior: reducedMotion.matches ? 'instant' : 'smooth'
   });
 }
 
-carousel.addEventListener('scroll', showAlbumPosition, {passive:true});
+previousAlbum.addEventListener('click', () => slideTo(selectedAlbum - 1));
+nextAlbum.addEventListener('click', () => slideTo(selectedAlbum + 1));
+carousel.addEventListener('scroll', showAlbumPosition, { passive: true });
 dots.forEach((dot, index) => dot.addEventListener('click', () => slideTo(index)));
 window.addEventListener('resize', showAlbumPosition);
 showAlbumPosition();
@@ -185,8 +202,8 @@ function openBook(button) {
     {transform:travel, opacity:1, offset:.40},
     {transform:travel + ' perspective(800px) rotateY(-80deg)', opacity:1, offset:.75},
     {transform:travel + ' perspective(800px) rotateY(-150deg)', opacity:0, offset:1}
-  ], {duration:540, easing:'cubic-bezier(.23,.65,.29,1)'});
-  book.animate([{opacity:0, offset:0}, {opacity:0, offset:.22}, {opacity:1, offset:.69}, {opacity:1, offset:1}], {duration:540});
+  ], {duration:860, easing:'cubic-bezier(.23,.65,.29,1)'});
+  book.animate([{opacity:0, offset:0}, {opacity:0, offset:.22}, {opacity:1, offset:.69}, {opacity:1, offset:1}], {duration:860});
   opening.finished.catch(() => {}).finally(() => {
     movingCover.remove();
     reader.inert = false;
