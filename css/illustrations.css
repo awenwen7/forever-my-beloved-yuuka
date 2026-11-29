@@ -410,3 +410,184 @@ body.illustrations-page {
     gap: 6px;
   }
 }
+/* 分類按鈕 */
+.illustrations-page .collection-switch {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto 20px;
+}
+
+.illustrations-page .collection-switch button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid #c8cdbb;
+  border-radius: 999px;
+  background: #fffdf5;
+  color: #53644f;
+  font: inherit;
+  font-size: .9rem;
+  cursor: pointer;
+  transition: background-color .25s ease, transform .25s ease;
+}
+
+.illustrations-page .collection-switch button[aria-pressed="true"] {
+  background: #dce8d3;
+  border-color: #a9bca1;
+  color: #354a32;
+}
+
+/* 一個封面置中，左右留給箭頭 */
+.illustrations-page .album-stage {
+  max-width: 860px;
+}
+
+.illustrations-page .shelf {
+  width: min(100%, 860px);
+}
+
+.illustrations-page .volumes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  overflow: visible;
+  touch-action: pan-y;
+}
+
+.illustrations-page .volume {
+  width: min(100%, var(--book-page));
+}
+
+.illustrations-page .cover {
+  transition: transform .32s cubic-bezier(.22, .8, .28, 1);
+}
+
+.illustrations-page .cover:active,
+.illustrations-page .album-arrow:not(:disabled):active,
+.illustrations-page .collection-switch button:active {
+  transform: scale(.95);
+}
+
+@media (hover: hover) {
+  .illustrations-page .album-stage .cover:hover {
+    transform: translateY(-4px);
+  }
+
+  .illustrations-page .album-stage .cover:active {
+    transform: translateY(-1px) scale(.95);
+  }
+}
+
+@media (min-width: 800px) {
+  .illustrations-page .volumes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .illustrations-page .volume {
+    width: 100%;
+  }
+}
+
+/* 第五個選項的手機外框 */
+.illustrations-page .cover[data-volume="phone"] {
+  width: 74%;
+  aspect-ratio: 10 / 17;
+  padding: 38% 5% 10%;
+  border: 6px solid #545063;
+  border-radius: 23px;
+  background: linear-gradient(150deg, #f4f0fb, #d8cfee);
+  box-shadow: 0 9px 18px #332a4824;
+}
+
+.illustrations-page .cover[data-volume="phone"].has-cover-image {
+  background-image: var(--cover-image);
+  background-position: center;
+  background-size: cover;
+}
+
+.illustrations-page .cover[data-volume="phone"]::before {
+  top: 7px;
+  bottom: auto;
+  left: 35%;
+  right: 35%;
+  height: 5px;
+  border-radius: 999px;
+  background: #545063;
+  box-shadow: none;
+}
+
+.illustrations-page .cover[data-volume="phone"]::after,
+.illustrations-page .cover[data-volume="phone"] .ribbon {
+  display: none;
+}
+
+.illustrations-page .cover[data-volume="phone"] .label {
+  padding: 5px;
+  white-space: normal;
+}
+
+/* 開啟第五個選項時，圖片顯示在手機螢幕 */
+.illustrations-page .reader.phone-reader .book {
+  display: block;
+  width: min(100%, 290px);
+  margin-inline: auto;
+  border: 7px solid #545063;
+  border-radius: 26px;
+  box-shadow: 0 12px 22px #332a4826;
+}
+
+.illustrations-page .reader.phone-reader .book::after {
+  display: none;
+}
+
+.illustrations-page .reader.phone-reader .leaf:first-child {
+  aspect-ratio: 10 / 17;
+  transform: none;
+  border: 0;
+  border-radius: 18px;
+  box-shadow: none;
+  padding: 20px 14px;
+}
+
+.illustrations-page .reader.phone-reader .leaf:nth-child(2) {
+  display: none;
+}
+
+/* 禮物分類 */
+.illustrations-page .gift-collection {
+  max-width: 620px;
+  margin: 0 auto 30px;
+}
+
+.illustrations-page .gift-swipe {
+  touch-action: pan-y;
+}
+
+.illustrations-page .gift-panel {
+  padding: 24px;
+  border: 1px solid #e3d4bd;
+  border-radius: 18px;
+  background: #fffaf0;
+  text-align: center;
+}
+
+.illustrations-page .gift-panel h2 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  color: #58644f;
+}
+
+.illustrations-page .gift-panel p {
+  margin: 0;
+  color: #746855;
+  font-size: .9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .illustrations-page .cover,
+  .illustrations-page .collection-switch button {
+    transition: none;
+  }
+}
