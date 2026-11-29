@@ -252,3 +252,26 @@
 .illustrations-bgm[aria-pressed="true"] .bgm-off {
   display: none;
 }
+.album-leaf .art-frame {
+  flex: 1 1 0;
+  min-height: 0;
+  margin: 0;
+  aspect-ratio: auto;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+
+.album-leaf .art-frame:has(img),
+.album-detail .art-frame:has(img) {
+  border: 0;
+}
+
+.album-detail .art-frame:has(img) {
+  aspect-ratio: auto;
+}
+
+.album-detail .art-frame img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 65dvh;
+}
