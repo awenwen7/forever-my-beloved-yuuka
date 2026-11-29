@@ -2,6 +2,7 @@
   const OPEN_DURATION = 860;
   const PAGE_TURN_DURATION = 1050;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const compactAlbumView = matchMedia('(max-width: 799px)');
 
   const volumes = {
     spring: ['春の色', '小さな花', '春のスケッチ', 'ふたりの絵'],
@@ -11,8 +12,16 @@
     phone: ['ふたりで描いた絵', 'スマホのお絵描き', '小さなスケッチ', 'ふたりの作品']
   };
 
-  // 依序填入手機插圖的路徑，留空就顯示白頁。
+  // 把手機插圖的路徑依序填進這四格。
   const phoneImages = ['', '', '', ''];
+
+  const albumThemes = {
+    spring: ['#f4f6ed', '#e7ecdd', '#465b42'],
+    birthday: ['#fff8e8', '#f3e6bd', '#654e32'],
+    winter: ['#eef5f8', '#dce8f0', '#3e5769'],
+    anniversary: ['#fff3ed', '#f1dfd6', '#6b4d44'],
+    phone: ['#f5f0fa', '#e6ddf2', '#584a6d']
+  };
 
   const shelf = document.querySelector('.shelf');
   const carousel = shelf.querySelector('.volumes');
@@ -36,8 +45,69 @@
   let cover = null;
   let titles = [];
   let page = 0;
-  let activeSheet = null;
-  let openingAnimation = null;
+  let activeTurn = null;
+  let openingAnimations = [];
+  let audioContext;
+
+  // 點擊音效。想要更小聲，可以降低 CLICK_VOLUME。
+  const CLICK_VOLUME = .055;
+
+  function playClick(opening) {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass || CLICK_VOLUME <= 0) return;
+
+    function playNote(start, frequency, duration, volume) {
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+
+      oscillator.type = 'sine';
+      oscillator.frequency.setValueAtTime(frequency, start);
+      oscillator.frequency.exponentialRampToValueAtTime(frequency * .57, start + duration);
+      gain.gain.setValueAtTime(.0001, start);
+      gain.gain.exponentialRampToValueAtTime(volume, start + .009);
+      gain.gain.exponentialRampToValueAtTime(.0001, start + duration);
+
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+      oscillator.start(start);
+      oscillator.stop(start + duration);
+      oscillator.onended = () => {
+        oscillator.disconnect();
+        gain.disconnect();
+      };
+    }
+
+    function play() {
+      const start = audioContext.currentTime + .006;
+      playNote(start, opening ? 540 : 470, .105, CLICK_VOLUME);
+      if (opening) {
+        playNote(start + .055, 740, .12, CLICK_VOLUME * .6);
+      }
+    }
+
+    try {
+      audioContext ??= new AudioContextClass();
+      if (audioContext.state === 'running') {
+        play();
+      } else {
+        audioContext.resume().then(play).catch(() => {});
+      }
+    } catch {
+      // 音效無法播放時，按鈕仍可操作。
+    }
+  }
+
+  function isSwipeClick(event) {
+    return event.detail !== 0 && performance.now() < ignoreTapUntil;
+  }
+
+  document.addEventListener('click', event => {
+    const control = event.target.closest?.('button, a[href], summary');
+    if (!control || control.disabled || isSwipeClick(event)) return;
+
+    const opening = covers[selectedAlbum] === control;
+    playClick(opening);
+  }, true);
 
   function springBack(element, offset) {
     if (reducedMotion.matches || !element.animate) return;
@@ -59,7 +129,6 @@
 
     element.addEventListener('touchstart', event => {
       const touch = event.touches[0];
-
       start = event.touches.length === 1
         ? { x: touch.clientX, y: touch.clientY }
         : null;
@@ -88,6 +157,7 @@
     const count = covers.length;
     if (!count) return;
 
+    const direction = Math.sign(index - selectedAlbum);
     selectedAlbum = ((index % count) + count) % count;
     const half = Math.floor(count / 2);
 
@@ -97,17 +167,28 @@
 
       item.hidden = false;
       item.dataset.position = String(offset);
-      item.inert = Math.abs(offset) > 1;
+      item.inert = compactAlbumView.matches ? offset !== 0 : Math.abs(offset) > 1;
     });
 
     dots.forEach((dot, i) => {
       dot.setAttribute('aria-current', String(i === selectedAlbum));
     });
+
+    const theme = albumThemes[covers[selectedAlbum].dataset.volume];
+    if (theme) {
+      const [background, navigation, ink] = theme;
+      document.body.style.setProperty('--album-bg', background);
+      document.body.style.setProperty('--album-nav', navigation);
+      document.body.style.setProperty('--album-ink', ink);
+    }
+
+    if (compactAlbumView.matches && direction) {
+      springBack(carousel, 18 * direction);
+    }
   }
 
   previousAlbum.disabled = false;
   nextAlbum.disabled = false;
-
   previousAlbum.addEventListener('click', () => slideTo(selectedAlbum - 1));
   nextAlbum.addEventListener('click', () => slideTo(selectedAlbum + 1));
 
@@ -116,6 +197,7 @@
   });
 
   bindSwipe(carousel, direction => slideTo(selectedAlbum + direction));
+  compactAlbumView.addEventListener('change', () => slideTo(selectedAlbum));
   slideTo(0);
 
   function showArtwork(frame, title) {
@@ -149,14 +231,14 @@
 
     const first = page + 1;
     const last = Math.min(page + count, titles.length);
-    const range = first === last ? String(first) : `${first}–${last}`;
-    position.textContent = `${range} / ${titles.length}`;
+    position.textContent = `${first === last ? first : `${first}–${last}`} / ${titles.length}`;
   }
 
   function turn(direction) {
     const isPhone = cover?.dataset.volume === 'phone';
     const target = page + (isPhone ? 1 : 2) * direction;
-    if (activeSheet || target < 0 || target >= titles.length) return;
+
+    if (activeTurn || target < 0 || target >= titles.length) return;
 
     if (isPhone || reducedMotion.matches) {
       page = target;
@@ -169,8 +251,10 @@
     const incoming = 1 - outgoing;
     const width = leaves[outgoing].offsetWidth;
     const hinge = leaves[0].offsetWidth;
+    const bookWidth = hinge + leaves[1].offsetWidth;
+    const shadowWidth = bookWidth * .18;
+    const tilt = parseFloat(getComputedStyle(book).getPropertyValue('--tilt')) || 14;
     const pieces = 26;
-    const tilt = parseFloat(getComputedStyle(book).getPropertyValue('--tilt')) || 0;
     const step = width / pieces;
 
     const sheet = document.createElement('div');
@@ -179,6 +263,8 @@
 
     const shadow = document.createElement('div');
     shadow.className = 'turn-shadow';
+    shadow.style.left = '0';
+    shadow.style.opacity = '0';
 
     const strips = Array.from({ length: pieces }, (_, index) => {
       const strip = document.createElement('div');
@@ -209,17 +295,15 @@
       return strip;
     });
 
+    const currentTurn = { sheet, shadow };
+    activeTurn = currentTurn;
     book.append(shadow, sheet);
-    activeSheet = sheet;
     setTitle(leaves[outgoing], titles[target + outgoing]);
 
     const start = performance.now();
 
     function animate(now) {
-      if (activeSheet !== sheet) {
-        shadow.remove();
-        return;
-      }
+      if (activeTurn !== currentTurn) return;
 
       const time = Math.min(1, (now - start) / PAGE_TURN_DURATION);
       const progress = time * time * (3 - 2 * time);
@@ -245,8 +329,13 @@
         z += dz;
       });
 
-      shadow.style.left = `calc(${x}px - 8%)`;
-      shadow.style.opacity = bend;
+      const shadowLeft = Math.max(
+        0,
+        Math.min(x - shadowWidth / 2, bookWidth - shadowWidth)
+      );
+
+      shadow.style.transform = `translateX(${shadowLeft}px)`;
+      shadow.style.opacity = String(.82 * bend);
 
       if (time < 1) {
         requestAnimationFrame(animate);
@@ -255,7 +344,7 @@
 
       sheet.remove();
       shadow.remove();
-      activeSheet = null;
+      activeTurn = null;
       page = target;
       render();
     }
@@ -267,10 +356,7 @@
     const album = volumes[button.dataset.volume];
     if (!album) return;
 
-    const origin = button.getBoundingClientRect();
-    const padding = getComputedStyle(button).padding;
     const isPhone = button.dataset.volume === 'phone';
-
     cover = button;
     titles = album;
     page = 0;
@@ -283,71 +369,53 @@
     shelf.hidden = true;
     reader.hidden = false;
 
-    if (isPhone || reducedMotion.matches || !button.animate) {
+    if (isPhone || reducedMotion.matches || !book.animate) {
       if (isPhone) springBack(book, 18);
       volumeTitle.focus({ preventScroll: true });
       return;
     }
 
-    const target = leaves[1].getBoundingClientRect();
-    const movingCover = button.cloneNode(true);
+    const tilt = parseFloat(getComputedStyle(book).getPropertyValue('--tilt')) || 14;
+    const timing = {
+      duration: OPEN_DURATION,
+      easing: 'cubic-bezier(.25,.72,.24,1)'
+    };
 
-    movingCover.classList.add('opening-cover');
-    movingCover.setAttribute('aria-hidden', 'true');
-    movingCover.tabIndex = -1;
-
-    Object.assign(movingCover.style, {
-      left: `${origin.left}px`,
-      top: `${origin.top}px`,
-      width: `${origin.width}px`,
-      height: `${origin.height}px`,
-      padding
-    });
-
-    document.body.append(movingCover);
     reader.inert = true;
 
-    const travel = `translate(${target.left - origin.left}px, ${target.top - origin.top}px)`;
+    const animations = leaves.map((leaf, index) => {
+      const side = index === 0 ? 1 : -1;
 
-    const opening = movingCover.animate([
-      { transform: 'translate(0, 0)', opacity: 1, offset: 0 },
-      { transform: travel, opacity: 1, offset: .4 },
-      { transform: `${travel} perspective(800px) rotateY(-80deg)`, opacity: 1, offset: .75 },
-      { transform: `${travel} perspective(800px) rotateY(-150deg)`, opacity: 0, offset: 1 }
-    ], {
-      duration: OPEN_DURATION,
-      easing: 'cubic-bezier(.23,.65,.29,1)'
+      return leaf.animate([
+        { transform: `rotateY(${side * 82}deg)`, opacity: .35 },
+        { transform: `rotateY(${side * tilt}deg)`, opacity: 1 }
+      ], timing);
     });
 
-    const reveal = book.animate([
-      { opacity: 0, offset: 0 },
-      { opacity: 0, offset: .22 },
-      { opacity: 1, offset: .69 },
-      { opacity: 1, offset: 1 }
-    ], { duration: OPEN_DURATION });
+    animations.push(book.animate([
+      { transform: 'scale(.94)', opacity: .6 },
+      { transform: 'scale(1)', opacity: 1 }
+    ], timing));
 
-    openingAnimation = opening;
+    openingAnimations = animations;
 
-    opening.finished.catch(() => {}).finally(() => {
-      movingCover.remove();
-      reveal.cancel();
+    Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
+      if (openingAnimations !== animations) return;
 
-      if (openingAnimation !== opening) return;
-
-      openingAnimation = null;
+      openingAnimations = [];
       reader.inert = false;
-
-      if (!reader.hidden) volumeTitle.focus({ preventScroll: true });
+      volumeTitle.focus({ preventScroll: true });
     });
   }
 
   function returnToShelf(restoreFocus = true) {
-    openingAnimation?.cancel();
-    openingAnimation = null;
+    openingAnimations.forEach(animation => animation.cancel());
+    openingAnimations = [];
     reader.inert = false;
 
-    activeSheet?.remove();
-    activeSheet = null;
+    activeTurn?.sheet.remove();
+    activeTurn?.shadow.remove();
+    activeTurn = null;
 
     reader.hidden = true;
     shelf.hidden = false;
@@ -360,7 +428,7 @@
 
   covers.forEach((button, index) => {
     button.addEventListener('click', event => {
-      if (event.detail !== 0 && performance.now() < ignoreTapUntil) return;
+      if (isSwipeClick(event)) return;
 
       if (index !== selectedAlbum) {
         slideTo(index);
@@ -378,7 +446,6 @@
       button.style.setProperty('--cover-image', `url(${JSON.stringify(image.src)})`);
       button.classList.add('has-cover-image');
     }, { once: true });
-
     image.src = path;
   });
 
@@ -387,12 +454,11 @@
   next.addEventListener('click', () => turn(1));
   bindSwipe(book, turn);
 
-  leaves.forEach((leaf, offset) => {
+  leaves.forEach((leaf, index) => {
     leaf.addEventListener('click', event => {
-      if (activeSheet) return;
-      if (event.detail !== 0 && performance.now() < ignoreTapUntil) return;
+      if (activeTurn || isSwipeClick(event)) return;
 
-      const title = titles[page + offset];
+      const title = titles[page + index];
       if (!title) return;
 
       reading.querySelector('h2').textContent = title;
@@ -429,7 +495,6 @@
   const giftPanels = giftTabs.map(tab =>
     document.getElementById(tab.getAttribute('aria-controls'))
   );
-
   let selectedGift = 0;
 
   function showCollection(showGifts) {
@@ -459,7 +524,7 @@
 
     giftTabs.forEach((tab, i) => {
       tab.setAttribute('aria-pressed', String(i === index));
-      giftPanels[i].hidden = i !== index;
+      if (giftPanels[i]) giftPanels[i].hidden = i !== index;
     });
 
     if (direction) springBack(giftSwipe, 24 * direction);
