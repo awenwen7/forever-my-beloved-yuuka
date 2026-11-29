@@ -671,3 +671,110 @@ body.illustrations-page {
     transition: none;
   }
 }
+/* 選到不同畫冊時的頁面配色 */
+body.illustrations-page {
+  --album-bg: #f4f6ed;
+  --album-nav: #e7ecdd;
+  --album-ink: #465b42;
+
+  background: var(--album-bg);
+  transition: background-color .45s ease;
+}
+
+.illustrations-page header,
+.illustrations-page nav {
+  background-color: var(--album-nav);
+  color: var(--album-ink);
+  transition: background-color .45s ease, color .45s ease;
+}
+
+.illustrations-page :is(header, nav) :is(a, button),
+.illustrations-page button[aria-expanded][aria-controls] {
+  color: var(--album-ink);
+}
+
+.illustrations-page button[aria-expanded][aria-controls] {
+  background-color: var(--album-nav);
+  transition: background-color .45s ease, color .45s ease;
+}
+
+/* 手機上只顯示中央封面，並把手機造型一起置中 */
+@media (max-width: 799px) {
+  .illustrations-page .album-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .illustrations-page .album-stage .album-arrow {
+    display: none;
+  }
+
+  .illustrations-page .volumes {
+    padding: 10px 8px 26px;
+    overflow: visible;
+  }
+
+  .illustrations-page .volumes .volume {
+    display: grid;
+    place-items: center;
+    width: min(68vw, 245px);
+    margin: 0;
+  }
+
+  .illustrations-page .volume:not([data-position="0"]) {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .illustrations-page .volume[data-position="0"] .cover {
+    margin-inline: auto;
+  }
+}
+
+/* 書頁打開後仍有角度。--tilt 用數字，供翻頁 JS 讀取 */
+.illustrations-page .reader:not(.phone-reader) .book {
+  --tilt: 14;
+  width: min(100%, calc(2 * var(--book-page)));
+  margin-inline: auto;
+  perspective: 950px;
+  touch-action: pan-y;
+}
+
+.illustrations-page .reader:not(.phone-reader) .book > .leaf:first-child {
+  transform-origin: right center;
+  transform: rotateY(14deg);
+  box-shadow: inset -14px 0 18px -18px #40322665, 0 4px 0 var(--cover);
+}
+
+.illustrations-page .reader:not(.phone-reader) .book > .leaf:nth-child(2) {
+  transform-origin: left center;
+  transform: rotateY(-14deg);
+  box-shadow: inset 14px 0 18px -18px #40322665, 0 4px 0 var(--cover);
+}
+
+.illustrations-page .reader:not(.phone-reader) .book::after {
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #44372b22 47%,
+    #44372b2e 50%,
+    transparent
+  );
+}
+
+/* 播放前先讓移動的陰影為透明，避免突然閃出 */
+.illustrations-page .turn-shadow {
+  opacity: 0;
+  width: 18%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, #44372b40, transparent);
+  filter: blur(5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.illustrations-page,
+  .illustrations-page :is(header, nav),
+  .illustrations-page button[aria-expanded][aria-controls] {
+    transition: none;
+  }
+}
