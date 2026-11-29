@@ -16,7 +16,14 @@
   <h1>Illustrations &amp; Gifts</h1>
   <p class="album-subtitle">ふたりで描いた絵と、小さな贈りもの。</p>
 </div>
-
+<div class="collection-switch" role="group" aria-label="コレクション">
+  <button type="button" id="show-illustrations" aria-pressed="true">
+    イラスト
+  </button>
+  <button type="button" id="show-gifts" aria-pressed="false">
+    贈りもの
+  </button>
+</div>
 <section class="shelf" aria-label="画集を選ぶ">
   <div class="album-stage">
     <button type="button" class="album-arrow" id="previous-album"
@@ -100,6 +107,27 @@
         <button type="button" id="next">次のページ</button>
       </div>
     </section>
+    <section id="gift-collection" class="gift-collection"
+         aria-label="贈りもの" hidden>
+  <div class="collection-switch" role="group" aria-label="贈りものの相手">
+    <button type="button" class="gift-tab" aria-controls="gifts-to-yuuka"
+            aria-pressed="true">文から優花へ</button>
+    <button type="button" class="gift-tab" aria-controls="gifts-to-wen"
+            aria-pressed="false">優花から文へ</button>
+  </div>
+
+  <div class="gift-swipe">
+    <section id="gifts-to-yuuka" class="gift-panel">
+      <h2>文から優花へ</h2>
+      <p>まだ贈りものはありません。</p>
+    </section>
+
+    <section id="gifts-to-wen" class="gift-panel" hidden>
+      <h2>優花から文へ</h2>
+      <p>まだ贈りものはありません。</p>
+    </section>
+  </div>
+</section>
   </main>
 
   <footer><a href="#top">ページの先頭へ</a></footer>
