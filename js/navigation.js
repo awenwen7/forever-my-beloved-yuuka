@@ -201,7 +201,7 @@ document.documentElement.style.setProperty(
                             写真｜Photos
                         </a>
 
-                        <a class="menu-link" href="gifts.html">
+                        <a class="menu-link" href="illustrations.html">
                             イラストと贈り物｜Illustrations & Gifts
                         </a>
 
