@@ -1,3 +1,8 @@
+@property --accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #8b5136;
+}
 @property --wash {
   syntax: "<color>";
   inherits: true;
@@ -8,7 +13,6 @@
   inherits: true;
   initial-value: 0;
 }
-
 .illustrations-page {
   --ink: #34443e;
   --accent: #8b5136;
@@ -18,8 +22,8 @@
   min-height: 100vh;
   color: var(--ink);
   background: var(--paper);
-  transition: --wash .5s, color .5s;
-  font: 16px/1.6 "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  transition: --wash .52s, --accent .42s;
+  font: 16px/1.6 "DM Sans", "Noto Sans JP", "Hiragino Sans", system-ui, sans-serif;
 }
 .illustrations-page::before {
   content: "";
@@ -31,20 +35,66 @@
 .album-main, .album-reader, .album-detail { box-sizing: border-box; }
 .album-main *, .album-reader *, .album-detail * { box-sizing: inherit; }
 .album-main { position: relative; width: min(calc(100% - 36px), 940px); margin: auto; }
-.album-hero { padding: clamp(66px, 10vw, 108px) 0 30px; text-align: center; }
-.album-hero p { color: var(--accent); letter-spacing: .21em; font-size: 14px; }
-.album-hero h1 { margin: 0; font: 400 clamp(42px, 8vw, 88px)/.98 Georgia, serif; letter-spacing: -.065em; }
-.album-hero em { color: var(--accent); font-weight: 400; }
+.album-hero {
+  padding: clamp(62px, 9vw, 104px) 0 clamp(24px, 5vw, 41px);
+  text-align: center;
+}
+.album-hero p {
+  margin: 0 0 18px;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: clamp(12px, 2vw, 14px);
+  letter-spacing: .28em;
+}
+.album-hero h1 {
+  display: grid;
+  justify-items: center;
+  margin: 0;
+  font: 800 clamp(27px, 7.35vw, 86px)/1 "DM Sans", system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .075em;
+}
+.album-title-script, .gift-title-script {
+  display: block;
+  color: var(--accent);
+  font: 400 1.48em/.93 "Allura", "Snell Roundhand", cursive;
+  text-transform: none;
+  letter-spacing: -.02em;
+}
+.album-title-script {
+  margin-top: -.17em;
+  transform: translateX(19%) rotate(-8deg);
+  text-shadow: 0 1px 2px var(--paper), 0 0 8px var(--paper);
+}
 .album-shelf { max-width: 790px; margin: auto; text-align: center; }
 .album-shelf > p { color: #51645a; font-size: 13px; }
 .album-track {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(13px, 4vw, 40px); align-items: center;
-  min-height: 310px; padding: 14px 14px 0; touch-action: pan-y;
+  position: relative;
+  min-height: clamp(290px, 45vw, 375px);
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
 }
-.album-slot { min-width: 0; margin: 0; }
-.album-slot figcaption { margin-top: 21px; font-size: 14px; }
-.album-slot:not(.current) { opacity: .74; }
+.album-track.is-dragging { cursor: grabbing; }
+.album-track.is-dragging button { cursor: inherit; }
+.album-slot {
+  position: absolute;
+  display: grid;
+  align-content: center;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  width: calc(100% / 3);
+  min-width: 0;
+  margin: 0;
+  padding-inline: min(3.2%, 24px);
+  transform-origin: 50% 49%;
+}
+.album-slot figcaption {
+  margin-top: 21px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .08em;
+}
 .album-cover {
   position: relative; display: grid; place-items: start center; width: min(100%, 212px);
   aspect-ratio: 2 / 3; padding: 28% 8% 0 15%; margin: auto;
@@ -58,7 +108,6 @@
   box-shadow: inset 0 0 0 2px #fff6, 0 5px 0 var(--edge), 0 14px 25px #36483930;
   -webkit-tap-highlight-color: transparent;
 }
-.album-slot:not(.current) > .album-cover { width: min(86%, 183px); }
 .album-cover.with-image { background: var(--cover-image) center / cover, var(--cloth); }
 .album-cover.with-image .cover-label { visibility: hidden; }
 .album-cover::after {
@@ -68,7 +117,7 @@
 .cover-label {
   display: block; padding: 8px 13px; border-radius: 50%; background: #f9f2db;
   border: 1px solid #3a514d7a; box-shadow: 0 0 0 3px #f9f2db99;
-  font: italic clamp(16px, 3vw, 24px)/1.04 Georgia, serif;
+  font: 400 clamp(23px, 4vw, 35px)/1 "Allura", "Snell Roundhand", cursive;
 }
 .album-cover.phone-cover {
   width: min(70%, 153px); aspect-ratio: 1 / 1.9; padding-inline: 6%;
@@ -86,7 +135,16 @@
 }
 .phone-cover .cover-label { background: none; border: 0; box-shadow: none; }
 .album-gifts { max-width: 650px; margin: 80px auto 0; padding-bottom: 80px; }
-.album-gifts h2 { font: 500 clamp(28px, 6vw, 44px)/1.2 Georgia, serif; }
+.album-gifts h2 {
+  font: 800 clamp(25px, 5vw, 43px)/1.35 "Noto Sans JP", system-ui, sans-serif;
+  letter-spacing: .12em;
+}
+.gift-title-script {
+  display: inline-block;
+  margin-inline-start: .26em;
+  font-size: 1.33em;
+  transform: translateY(.1em) rotate(-9deg);
+}
 .album-gifts article { padding: 20px 0; border-top: 1px solid #58665735; }
 .album-gifts h3 { margin: 0 0 8px; color: var(--accent); font-weight: 500; }
 .album-gifts p { margin: 0; }
@@ -158,7 +216,12 @@
 .album-detail::backdrop { background: #27362c70; }
 .album-detail .art-frame { max-width: 60dvh; margin: auto; }
 @media (max-width: 620px) {
-  .album-track { grid-template-columns: 1fr; }
-  .album-slot:not(.current) { display: none; }
-  .album-slot > .album-cover { padding-top: 60px; }
+  .album-track { min-height: clamp(223px, 67vw, 355px); }
+  .album-slot { width: 40%; padding-inline: 2%; }
+  .album-slot figcaption { font-size: clamp(11px, 3vw, 14px); letter-spacing: .02em; }
+  .album-slot .cover-label { padding-inline: 6px; font-size: clamp(16px, 4.8vw, 28px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .illustrations-page { transition: none; }
 }
