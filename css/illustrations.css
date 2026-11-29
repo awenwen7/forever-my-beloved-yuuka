@@ -225,3 +225,30 @@
 @media (prefers-reduced-motion: reduce) {
   .illustrations-page { transition: none; }
 }
+.illustrations-bgm {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid var(--accent, #8b5136);
+  border-radius: 50%;
+  background: var(--paper, #faf9f4);
+  color: var(--accent, #8b5136);
+  box-shadow: 0 4px 14px #33281420;
+  cursor: pointer;
+}
+
+.illustrations-bgm:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.illustrations-bgm[aria-pressed="false"] .bgm-on,
+.illustrations-bgm[aria-pressed="true"] .bgm-off {
+  display: none;
+}
