@@ -2,17 +2,16 @@
   const OPEN_DURATION = 860;
   const PAGE_TURN_DURATION = 1050;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const desktop = matchMedia('(min-width: 800px)');
 
   const volumes = {
     spring: ['春の色', '小さな花', '春のスケッチ', 'ふたりの絵'],
-    winter: ['冬の空', '冬のスケッチ', 'あたたかい日', '冬の思い出'],
     birthday: ['誕生日のイラスト', '誕生日のプレゼント', 'バースデーカード', '誕生日の記録'],
+    winter: ['冬の空', '冬のスケッチ', 'あたたかい日', '冬の思い出'],
     anniversary: ['記念日のイラスト', '記念日の贈りもの', 'ふたりのカード', '記念日の記録'],
     phone: ['ふたりで描いた絵', 'スマホのお絵描き', '小さなスケッチ', 'ふたりの作品']
   };
 
-  // 依序填入手機畫冊的圖片路徑，留空會顯示白頁。
+  // 依序填入手機插圖的路徑，留空就顯示白頁。
   const phoneImages = ['', '', '', ''];
 
   const shelf = document.querySelector('.shelf');
@@ -33,17 +32,17 @@
   const position = document.getElementById('position');
 
   let selectedAlbum = 0;
-  let ignoreCoverClickUntil = 0;
+  let ignoreTapUntil = 0;
   let cover = null;
   let titles = [];
   let page = 0;
   let activeSheet = null;
+  let openingAnimation = null;
 
   function springBack(element, offset) {
     if (reducedMotion.matches || !element.animate) return;
 
     element.getAnimations().forEach(animation => animation.cancel());
-
     element.animate([
       { transform: `translateX(${offset}px)`, offset: 0 },
       { transform: `translateX(${-offset * .27}px)`, offset: .55 },
@@ -75,6 +74,8 @@
       start = null;
 
       if (Math.abs(dx) < 35 || Math.abs(dx) <= Math.abs(dy)) return;
+
+      ignoreTapUntil = performance.now() + 350;
       onSwipe(dx < 0 ? 1 : -1);
     }, { passive: true });
 
@@ -83,33 +84,25 @@
     });
   }
 
-  function slideTo(index, animate = true) {
-    const direction = Math.sign(index - selectedAlbum);
+  function slideTo(index) {
+    const count = covers.length;
+    if (!count) return;
 
-    if (index < 0 || index >= covers.length) {
-      if (animate) springBack(carousel, -18 * direction);
-      return;
-    }
-
-    selectedAlbum = index;
-
-    const count = desktop.matches ? 3 : 1;
-    const first = Math.max(
-      0,
-      Math.min(index - Math.floor(count / 2), covers.length - count)
-    );
+    selectedAlbum = ((index % count) + count) % count;
+    const half = Math.floor(count / 2);
 
     covers.forEach((button, i) => {
-      button.parentElement.hidden = i < first || i >= first + count;
+      const item = button.parentElement;
+      const offset = ((i - selectedAlbum + half + count) % count) - half;
+
+      item.hidden = false;
+      item.dataset.position = String(offset);
+      item.inert = Math.abs(offset) > 1;
     });
 
     dots.forEach((dot, i) => {
-      dot.setAttribute('aria-current', String(i === index));
+      dot.setAttribute('aria-current', String(i === selectedAlbum));
     });
-
-    if (animate && direction) {
-      springBack(carousel, 24 * direction);
-    }
   }
 
   previousAlbum.disabled = false;
@@ -122,13 +115,8 @@
     dot.addEventListener('click', () => slideTo(index));
   });
 
-  bindSwipe(carousel, direction => {
-    ignoreCoverClickUntil = performance.now() + 350;
-    slideTo(selectedAlbum + direction);
-  });
-
-  desktop.addEventListener('change', () => slideTo(selectedAlbum, false));
-  slideTo(0, false);
+  bindSwipe(carousel, direction => slideTo(selectedAlbum + direction));
+  slideTo(0);
 
   function showArtwork(frame, title) {
     const path = cover?.dataset.volume === 'phone'
@@ -152,8 +140,8 @@
   function render() {
     const count = cover?.dataset.volume === 'phone' ? 1 : 2;
 
-    leaves.forEach((leaf, offset) => {
-      setTitle(leaf, offset < count ? titles[page + offset] : undefined);
+    leaves.forEach((leaf, index) => {
+      setTitle(leaf, index < count ? titles[page + index] : undefined);
     });
 
     prev.disabled = page === 0;
@@ -168,13 +156,11 @@
   function turn(direction) {
     const isPhone = cover?.dataset.volume === 'phone';
     const target = page + (isPhone ? 1 : 2) * direction;
-
     if (activeSheet || target < 0 || target >= titles.length) return;
 
     if (isPhone || reducedMotion.matches) {
       page = target;
       render();
-
       if (isPhone) springBack(leaves[0], 16 * direction);
       return;
     }
@@ -184,7 +170,7 @@
     const width = leaves[outgoing].offsetWidth;
     const hinge = leaves[0].offsetWidth;
     const pieces = 26;
-    const tilt = Number(getComputedStyle(book).getPropertyValue('--tilt'));
+    const tilt = parseFloat(getComputedStyle(book).getPropertyValue('--tilt')) || 0;
     const step = width / pieces;
 
     const sheet = document.createElement('div');
@@ -340,41 +326,54 @@
       { opacity: 1, offset: 1 }
     ], { duration: OPEN_DURATION });
 
+    openingAnimation = opening;
+
     opening.finished.catch(() => {}).finally(() => {
       movingCover.remove();
       reveal.cancel();
+
+      if (openingAnimation !== opening) return;
+
+      openingAnimation = null;
       reader.inert = false;
 
-      if (!reader.hidden) {
-        volumeTitle.focus({ preventScroll: true });
-      }
+      if (!reader.hidden) volumeTitle.focus({ preventScroll: true });
     });
   }
 
   function returnToShelf(restoreFocus = true) {
+    openingAnimation?.cancel();
+    openingAnimation = null;
+    reader.inert = false;
+
     activeSheet?.remove();
     activeSheet = null;
+
     reader.hidden = true;
     shelf.hidden = false;
 
     if (!cover) return;
 
-    slideTo(covers.indexOf(cover), false);
+    slideTo(covers.indexOf(cover));
     if (restoreFocus) cover.focus({ preventScroll: true });
   }
 
-  covers.forEach(button => {
+  covers.forEach((button, index) => {
     button.addEventListener('click', event => {
-      if (event.detail === 0 || performance.now() >= ignoreCoverClickUntil) {
-        openBook(button);
+      if (event.detail !== 0 && performance.now() < ignoreTapUntil) return;
+
+      if (index !== selectedAlbum) {
+        slideTo(index);
+        return;
       }
+
+      openBook(button);
     });
 
     const path = button.dataset.coverImage?.trim();
     if (!path) return;
 
     const image = new Image();
-
     image.addEventListener('load', () => {
       button.style.setProperty('--cover-image', `url(${JSON.stringify(image.src)})`);
       button.classList.add('has-cover-image');
@@ -386,16 +385,12 @@
   closeBook.addEventListener('click', () => returnToShelf());
   prev.addEventListener('click', () => turn(-1));
   next.addEventListener('click', () => turn(1));
-
-  bindSwipe(book, direction => {
-    ignoreCoverClickUntil = performance.now() + 350;
-    turn(direction);
-  });
+  bindSwipe(book, turn);
 
   leaves.forEach((leaf, offset) => {
     leaf.addEventListener('click', event => {
       if (activeSheet) return;
-      if (event.detail !== 0 && performance.now() < ignoreCoverClickUntil) return;
+      if (event.detail !== 0 && performance.now() < ignoreTapUntil) return;
 
       const title = titles[page + offset];
       if (!title) return;
@@ -406,23 +401,23 @@
       const from = leaf.getBoundingClientRect();
       reading.showModal();
 
-      if (!reducedMotion.matches && reading.animate) {
-        const to = reading.getBoundingClientRect();
-        const x = from.x + from.width / 2 - to.x - to.width / 2;
-        const y = from.y + from.height / 2 - to.y - to.height / 2;
+      if (reducedMotion.matches || !reading.animate) return;
 
-        reading.animate([
-          {
-            transform: `translate(${x}px, ${y}px) scale(${from.width / to.width})`,
-            opacity: .7
-          },
-          { transform: 'none', opacity: 1 }
-        ], { duration: 300, easing: 'ease-out' });
-      }
+      const to = reading.getBoundingClientRect();
+      const x = from.x + from.width / 2 - to.x - to.width / 2;
+      const y = from.y + from.height / 2 - to.y - to.height / 2;
+
+      reading.animate([
+        {
+          transform: `translate(${x}px, ${y}px) scale(${from.width / to.width})`,
+          opacity: .7
+        },
+        { transform: 'none', opacity: 1 }
+      ], { duration: 300, easing: 'ease-out' });
     });
   });
 
-  // 主分類和兩個送禮方向。
+  // 插畫、禮物及兩個送禮方向。
   const illustrationsButton = document.getElementById('show-illustrations');
   const giftsButton = document.getElementById('show-gifts');
   const giftCollection = document.getElementById('gift-collection');
@@ -434,6 +429,7 @@
   const giftPanels = giftTabs.map(tab =>
     document.getElementById(tab.getAttribute('aria-controls'))
   );
+
   let selectedGift = 0;
 
   function showCollection(showGifts) {
