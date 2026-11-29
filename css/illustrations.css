@@ -220,3 +220,76 @@ h1{font-size:clamp(1.43rem,5vw,2.2rem);line-height:1.2;letter-spacing:.025em}
 .opening-cover{
   position:fixed;margin:0;z-index:5;pointer-events:none;transform-origin:left center;
 }
+/* 為共用導覽欄留出空間 */
+#top .hero {
+  padding-top: 66px;
+}
+
+/* 選書箭頭 */
+.album-controls .album-arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-inline: 7px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--sheet);
+  color: var(--ink);
+  font: 1.65rem/1 Georgia, serif;
+  cursor: pointer;
+}
+
+.album-controls .album-arrow::after {
+  content: none;
+}
+
+.album-controls .album-arrow:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+/* 自訂書封圖片 */
+.cover.has-cover-image {
+  background-image: var(--cover-image);
+  background-size: cover;
+  background-position: center;
+  background-blend-mode: normal;
+}
+
+.cover.has-cover-image::after {
+  display: none;
+}
+
+.cover.has-cover-image .label {
+  opacity: 0;
+}
+/* 圓潤的書本外觀 */
+.cover {
+  border-radius: 15px 24px 24px 15px;
+  box-shadow:
+    0 4px 0 color-mix(in srgb, var(--cover) 65%, #594a3b),
+    0 12px 22px -10px #48301f55,
+    inset 0 0 0 1px #fff5df55;
+}
+
+/* 書底露出來的紙邊 */
+.cover::before {
+  left: 5%;
+  right: 3%;
+  bottom: -1px;
+  border-radius: 4px 5px 13px 10px;
+}
+
+/* 封面花紋跟著圓角收邊 */
+.cover::after {
+  inset: 1px 2px 8px 12%;
+  border-radius: 0 22px 18px 0;
+}
+
+/* 米白書名貼 */
+.cover .label {
+  padding: 7px 12px;
+  border-radius: 7px;
+}
