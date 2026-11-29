@@ -5,143 +5,59 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Illustrations &amp; Gifts</title>
-  <link rel="stylesheet" href="css/illustrations.css">
   <link rel="stylesheet" href="css/navigation.css">
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/illustrations.css">
 </head>
 <body class="illustrations-page">
-  <main id="top">
-   <div class="hero">
-  <p class="album-kicker">Wen &amp; Yuuka</p>
-  <h1>Illustrations &amp; Gifts</h1>
-  <p class="album-subtitle">ふたりで描いた絵と、小さな贈りもの。</p>
-</div>
-<div class="collection-switch" role="group" aria-label="コレクション">
-  <button type="button" id="show-illustrations" aria-pressed="true">
-    イラスト
-  </button>
-  <button type="button" id="show-gifts" aria-pressed="false">
-    贈りもの
-  </button>
-</div>
-<section class="shelf" aria-label="画集を選ぶ">
-  <div class="album-stage">
-    <button type="button" class="album-arrow" id="previous-album"
-            aria-controls="album-volumes" aria-label="前の画集">‹</button>
+  <main class="album-main">
+    <header class="album-hero">
+      <p>ふたりの絵と贈りもの</p>
+      <h1>Illustrations <em>&amp; Gifts</em></h1>
+    </header>
 
-    <div class="volumes" id="album-volumes">
-      <figure class="volume">
-        <button type="button" class="cover" data-volume="spring"
-                data-cover-image="" style="--cover:#B3CA92;--ribbon:#F2DEA2">
-          <span class="label">春のスケッチ</span>
-          <i class="ribbon" aria-hidden="true"></i>
-        </button>
-      </figure>
-      <figure class="volume" hidden>
-        <button type="button" class="cover" data-volume="birthday"
-                data-cover-image="" style="--cover:#F2CA66;--ribbon:#8A654D">
-          <span class="label">誕生日</span>
-          <i class="ribbon" aria-hidden="true"></i>
-        </button>
-      </figure>
-      <figure class="volume" hidden>
-        <button type="button" class="cover" data-volume="winter"
-                data-cover-image="" style="--cover:#9DB5CA;--ribbon:#55768C">
-          <span class="label">冬の思い出</span>
-          <i class="ribbon" aria-hidden="true"></i>
-        </button>
-      </figure>
-      <figure class="volume" hidden>
-        <button type="button" class="cover" data-volume="anniversary"
-                data-cover-image="" style="--cover:#EDC0AD;--ribbon:#776986">
-          <span class="label">記念日</span>
-          <i class="ribbon" aria-hidden="true"></i>
-        </button>
-      </figure>
-      <figure class="volume" hidden>
-        <button type="button" class="cover" data-volume="phone"
-                data-cover-image="" style="--cover:#B5ACCE;--ribbon:#5C7561">
-          <span class="label">スマホで描いた絵</span>
-          <i class="ribbon" aria-hidden="true"></i>
-        </button>
-      </figure>
-    </div>
-
-    <button type="button" class="album-arrow" id="next-album"
-            aria-controls="album-volumes" aria-label="次の画集">›</button>
-  </div>
-
-  <div class="album-controls" role="group" aria-label="画集を選ぶ">
-    <button type="button" class="album-dot" aria-label="春のスケッチ"></button>
-    <button type="button" class="album-dot" aria-label="誕生日"></button>
-    <button type="button" class="album-dot" aria-label="冬の思い出"></button>
-    <button type="button" class="album-dot" aria-label="記念日"></button>
-    <button type="button" class="album-dot" aria-label="スマホで描いた絵"></button>
-  </div>
-</section>
-
-    <section class="reader" aria-labelledby="volume-title" hidden>
-      <div class="reader-head">
-        <h2 id="volume-title" tabindex="-1"></h2>
-        <button type="button" id="close-book">本を閉じる</button>
-      </div>
-
-      <div class="book-window">
-        <div class="book">
-          <button type="button" class="leaf">
-            <span class="artwork" aria-hidden="true"></span>
-            <span class="caption"></span>
-            <small>サンプル</small>
-          </button>
-          <button type="button" class="leaf">
-            <span class="artwork" aria-hidden="true"></span>
-            <span class="caption"></span>
-            <small>サンプル</small>
-          </button>
-        </div>
-      </div>
-
-      <div class="controls">
-        <button type="button" id="prev">前のページ</button>
-        <span id="position" aria-live="polite"></span>
-        <button type="button" id="next">次のページ</button>
-      </div>
-    </section>
-    <section id="gift-collection" class="gift-collection"
-         aria-label="贈りもの" hidden>
-  <div class="collection-switch" role="group" aria-label="贈りものの相手">
-    <button type="button" class="gift-tab" aria-controls="gifts-to-yuuka"
-            aria-pressed="true">文から優花へ</button>
-    <button type="button" class="gift-tab" aria-controls="gifts-to-wen"
-            aria-pressed="false">優花から文へ</button>
-  </div>
-
-  <div class="gift-swipe">
-    <section id="gifts-to-yuuka" class="gift-panel">
-      <h2>文から優花へ</h2>
-      <p>まだ贈りものはありません。</p>
+    <section class="album-shelf" aria-label="イラスト">
+      <div class="album-track" id="album-track" tabindex="0"
+        aria-label="スワイプ、スクロール、または矢印キーで本を選ぶ"></div>
+      <p>スワイプ・スクロールで選ぶ · タップで本を開く</p>
     </section>
 
-    <section id="gifts-to-wen" class="gift-panel" hidden>
-      <h2>優花から文へ</h2>
-      <p>まだ贈りものはありません。</p>
+    <section class="album-gifts" aria-labelledby="gift-title">
+      <h2 id="gift-title">贈りもの</h2>
+      <article><h3>文から優花へ</h3><p>まだ写真はありません。</p></article>
+      <article><h3>優花から文へ</h3><p>まだ写真はありません。</p></article>
     </section>
-  </div>
-</section>
   </main>
 
-  <footer><a href="#top">ページの先頭へ</a></footer>
+  <dialog class="album-reader" aria-labelledby="album-title">
+    <div class="reader-veil"></div>
+    <div class="reader-toolbar">
+      <strong id="album-title"></strong>
+      <button type="button" id="close-book">本を閉じる</button>
+    </div>
 
-  <dialog class="reading" aria-labelledby="reading-title">
-    <form method="dialog">
-      <button autofocus>見開きに戻る</button>
-    </form>
-    <div class="artwork" aria-hidden="true"></div>
-    <h2 id="reading-title"></h2>
-    <small>サンプル</small>
+    <div class="album-book">
+      <div class="book-lid">
+        <button type="button" class="album-leaf left-leaf"></button>
+      </div>
+      <button type="button" class="album-leaf right-leaf"></button>
+      <div class="book-spine" aria-hidden="true"></div>
+      <div class="paper-shadow" aria-hidden="true"></div>
+    </div>
+
+    <div class="reader-controls">
+      <button type="button" id="prev-page">前のページ</button>
+      <output id="page-number" aria-live="polite"></output>
+      <button type="button" id="next-page">次のページ</button>
+    </div>
   </dialog>
 
-  <script src="js/illustrations.js"></script>
+  <dialog class="album-detail" aria-labelledby="detail-title">
+    <form method="dialog"><button>見開きに戻る</button></form>
+    <h2 id="detail-title"></h2>
+    <div class="art-frame"></div>
+  </dialog>
+
   <script src="js/navigation.js"></script>
+  <script src="js/illustrations.js"></script>
 </body>
 </html>
