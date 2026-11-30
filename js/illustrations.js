@@ -506,11 +506,11 @@
     });
   }
 
-  async function openMemory(number, note) {
+  async function openMemory(number, note, memory = true) {
     if (busy || detail.open) return;
 
     if (reduced.matches) {
-      openDetail(number, true);
+      openDetail(number, memory);
       return;
     }
 
@@ -529,7 +529,7 @@
       press.cancel();
       busy = false;
     }
-    openDetail(number, true, origin);
+    openDetail(number, memory, origin);
   }
 
   function openDetail(number, memory = false, origin) {
@@ -812,8 +812,15 @@
   compactShelf.addEventListener('change', syncShelf);
 
   swipe(book, turn);
-  left.addEventListener('click', () => openDetail(page));
-  right.addEventListener('click', () => openDetail(page + (active().phone ? 0 : 1)));
+    left.addEventListener('click', () => {
+    const image = left.querySelector('.art-frame img');
+    if (image) openMemory(page, image, false);
+  });
+
+  right.addEventListener('click', () => {
+    const image = right.querySelector('.art-frame img');
+    if (image) openMemory(page + (active().phone ? 0 : 1), image, false);
+  });
 
   reader.addEventListener('cancel', event => {
     event.preventDefault();
