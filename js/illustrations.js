@@ -28,16 +28,16 @@
 
   const albums = [
     {
-      name: '春のスケッチ',
+      name: 'ウェンのスケッチブック',
       theme: 'ribbons',
       label: 'Spring',
       cover: 'images/illustrations/notebook01.webp',
       colors: ['#c0d2df', '#637f93', '#8daabc'],
-      pages: ['春の色', '小さな花', '春のスケッチ', 'ふたりの絵'],
-      memories: ['', '', '', '']
+      pages: ['2024｜最初のイラスト', '小さな花', '春のスケッチ', 'ふたりの絵'],
+      memories: ['images/illustrations/2024-first-illustration.png', '', '', '']
     },
     {
-      name: '誕生日',
+      name: '	優花のスケッチブック',
       theme: 'silver',
       label: 'Birthday',
       cover: 'images/illustrations/notebook02.webp',
