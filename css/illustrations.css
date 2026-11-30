@@ -115,7 +115,7 @@
 .album-cover.with-image { background: var(--cover-image) center / cover, var(--cloth); }
 .album-cover.with-image .cover-label { visibility: hidden; }
 .album-cover::after {
-  content: ""; position: absolute; bottom: -15px; left: 24%; width: 17px; height: 21px;
+  content: ""; position: absolute; bottom: -18px; left: 24%; width: 17px; height: 21px;
   background: var(--ribbon); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%);
 }
 .cover-label {
