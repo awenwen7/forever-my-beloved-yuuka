@@ -134,9 +134,38 @@
 
     paintColors(cover, item);
 
-    if (item.cover && !item.phone) {
-      cover.style.setProperty('--cover-image', 'url(' + JSON.stringify(item.cover) + ')');
-      cover.classList.add('with-image');
+        if (!item.phone) {
+      const filenames = [
+        'notebook01.webp',
+        'notebook02.webp',
+        'notebook03.webp',
+        'notebook04.webp'
+      ];
+
+      const filename = filenames[albums.indexOf(item)];
+
+      if (filename) {
+        const image = document.createElement('img');
+        image.alt = '';
+        image.draggable = false;
+        image.style.cssText = `
+          position: absolute;
+          inset: 0;
+          z-index: 1;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          border-radius: inherit;
+          pointer-events: none;
+        `;
+
+        image.addEventListener('load', () => {
+          cover.append(image);
+          label.style.visibility = 'hidden';
+        }, { once: true });
+
+        image.src = 'images/illustrations/' + filename;
+      }
     }
 
     return cover;
