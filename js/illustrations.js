@@ -31,7 +31,7 @@
       name: '春のスケッチ',
       label: 'Spring',
       cover: 'images/illustrations/notebook01.webp',
-      colors: ['#c5d4dc', '#c6d7e1', '#d9875f', '#e5eee3', '#8b5136'],
+      colors: ['#c5d4dc', '#9eadb0', '#d9875f', '#e5eee3', '#8b5136'],
       pages: ['春の色', '小さな花', '春のスケッチ', 'ふたりの絵']
     },
     {
