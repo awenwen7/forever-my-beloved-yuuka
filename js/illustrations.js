@@ -145,10 +145,11 @@
 
     paintColors(cover, item);
 
-    if (item.cover && !item.phone) {
-      cover.style.setProperty('--cover-image', 'url(' + JSON.stringify(item.cover) + ')');
-      cover.classList.add('with-image');
-    }
+   if (item.cover && !item.phone) {
+  const coverUrl = new URL(item.cover, document.baseURI).href;
+  cover.style.setProperty('--cover-image', `url("${coverUrl}")`);
+  cover.classList.add('with-image');
+}
 
     return cover;
   }
