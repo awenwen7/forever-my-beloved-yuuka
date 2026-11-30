@@ -81,7 +81,15 @@
   </dialog>
 
   <dialog class="album-detail" aria-labelledby="detail-title">
-    <form method="dialog"><button>見開きに戻る</button></form>
+    <form method="dialog" class="detail-actions">
+      <button type="submit" aria-label="見開きに戻る">
+        <span>見開きに戻る</span>
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18"/>
+        </svg>
+      </button>
+    </form>
     <h2 id="detail-title"></h2>
     <div class="art-frame"></div>
   </dialog>
