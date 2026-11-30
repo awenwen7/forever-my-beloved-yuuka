@@ -29,41 +29,46 @@
   const albums = [
     {
       name: '春のスケッチ',
+      theme: 'ribbons',
       label: 'Spring',
       cover: 'images/illustrations/notebook01.webp',
-      colors: ['#b3beaf', '#687d65', '#d9875f', '#e5eee3', '#8b5136'],
+      colors: ['#c0d2df', '#637f93', '#8daabc'],
       pages: ['春の色', '小さな花', '春のスケッチ', 'ふたりの絵'],
       memories: ['', '', '', '']
     },
     {
       name: '誕生日',
+      theme: 'silver',
       label: 'Birthday',
       cover: 'images/illustrations/notebook02.webp',
-      colors: ['#e4a273', '#9b6446', '#6c8c76', '#f5e5d4', '#366e68'],
+      colors: ['#cfdae0', '#70848e', '#b7c8d2'],
       pages: ['誕生日のイラスト', '誕生日のプレゼント', 'バースデーカード', '誕生日の記録'],
       memories: ['', '', '', '']
     },
     {
       name: '冬のスケッチ',
+      theme: 'flowers',
       label: 'Winter',
       cover: 'images/illustrations/notebook03.webp',
-      colors: ['#96b9b9', '#5c7d7b', '#bb795b', '#e1eeee', '#8e513d'],
+      colors: ['#b9d2e2', '#52768f', '#7da5c0'],
       pages: ['冬の空', '冬のスケッチ', 'あたたかい日', '冬の思い出'],
       memories: ['', '', '', '']
     },
     {
       name: '記念日',
+      theme: 'stripes',
       label: 'Anniversary',
       cover: 'images/illustrations/notebook04.webp',
-      colors: ['#c3a77f', '#897450', '#78979a', '#f0e8d7', '#536e61'],
+      colors: ['#cbdbe5', '#52677f', '#9cb5c7'],
       pages: ['記念日のイラスト', '記念日の贈りもの', 'ふたりのカード', '記念日の記録'],
       memories: ['', '', '', '']
     },
     {
       name: 'スマホの絵',
+      theme: 'phone',
       label: 'Our drawings',
       phone: true,
-      colors: ['#96b9b9', '#39524d', '#c3a77f', '#e1efeb', '#367673'],
+      colors: ['#bed3e1', '#476577', '#83a5bd'],
       pages: ['ふたりで描いた絵', 'スマホのお絵描き', '小さなスケッチ', 'ふたりの作品'],
       memories: ['', '', '', '']
     }
@@ -98,7 +103,9 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const compactShelf = matchMedia('(max-width: 620px)');
 
-  let index = 0;
+  let index = Math.max(0, albums.findIndex(item =>
+    item.theme === document.documentElement.dataset.notebookTheme
+  ));
   let page = 0;
   let busy = false;
   let source;
@@ -122,7 +129,7 @@
   const cancel = motions => motions.forEach(motion => motion.cancel());
 
   function paintColors(node, item) {
-    ['cloth', 'edge', 'ribbon', 'wash', 'accent'].forEach((name, i) => {
+    ['cloth', 'edge', 'ribbon'].forEach((name, i) => {
       node.style.setProperty('--' + name, item.colors[i]);
     });
   }
@@ -145,11 +152,11 @@
 
     paintColors(cover, item);
 
-   if (item.cover && !item.phone) {
-  const coverUrl = new URL(item.cover, document.baseURI).href;
-  cover.style.setProperty('--cover-image', `url("${coverUrl}")`);
-  cover.classList.add('with-image');
-}
+    if (item.cover && !item.phone) {
+      const coverUrl = new URL(item.cover, document.baseURI).href;
+      cover.style.setProperty('--cover-image', `url("${coverUrl}")`);
+      cover.classList.add('with-image');
+    }
 
     return cover;
   }
@@ -181,18 +188,12 @@
 
   function renderMemory(slot, number) {
     const note = makeMemoryNote(number);
-    if (!active().memories?.[number]) {
-      note.setAttribute('aria-hidden', 'true');
-      slot.replaceChildren(note);
-      return;
-    }
-
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'reader-note-button';
     button.setAttribute('aria-label', `${active().pages[number]}の思い出を読む`);
     button.append(note);
-    button.addEventListener('click', () => openDetail(number, true));
+    button.addEventListener('click', () => openMemory(number, note));
     slot.replaceChildren(button);
   }
 
@@ -504,15 +505,55 @@
     });
   }
 
-  function openDetail(number, memory = false) {
+  async function openMemory(number, note) {
+    if (busy || detail.open) return;
+
+    if (reduced.matches) {
+      openDetail(number, true);
+      return;
+    }
+
+    busy = true;
+    const press = play(note, [
+      { scale: '1' },
+      { scale: '.89 .82', offset: .78 },
+      { scale: '.91 .87' }
+    ], 145, 'ease-out');
+
+    let origin;
+    try {
+      await press.finished;
+      origin = note.getBoundingClientRect();
+    } finally {
+      press.cancel();
+      busy = false;
+    }
+    openDetail(number, true, origin);
+  }
+
+  function openDetail(number, memory = false, origin) {
     if (busy || detail.open) return;
     if (!memory && !active().art?.[number]) return;
 
     const frame = detail.querySelector('.art-frame');
     find('#detail-title').textContent = active().pages[number];
+    detail.classList.toggle('memory-detail', memory);
     if (memory) frame.replaceChildren(makeMemoryNote(number));
     else showArt(frame, number);
     detail.showModal();
+
+    if (!origin) return;
+    const end = detail.getBoundingClientRect();
+    const x = origin.left + (origin.width - end.width) / 2 - end.left;
+    const y = origin.top + (origin.height - end.height) / 2 - end.top;
+    const scale = clamp(origin.width / end.width, .2, .7);
+    const motion = play(detail, [
+      { transform: `translate(${x}px, ${y}px) scale(${scale})`, opacity: .4 },
+      { transform: 'translate(0, -3px) scale(1.045)', opacity: 1, offset: .68 },
+      { transform: 'translate(0, 1px) scale(.985)', opacity: 1, offset: .86 },
+      { transform: 'none', opacity: 1 }
+    ], 470, 'cubic-bezier(.18,.74,.3,1)');
+    detail.addEventListener('close', () => motion.cancel(), { once: true });
   }
 
   let offset = 0;
@@ -559,7 +600,7 @@
 
     if (nearest !== themedIndex) {
       themedIndex = nearest;
-      paintColors(document.body, albums[nearest]);
+      document.documentElement.dataset.notebookTheme = albums[nearest].theme;
     }
 
     slots.forEach(({ slot }, id) => {
@@ -594,6 +635,15 @@
     });
 
     paintShelf();
+    if (offset !== 0) return;
+    try {
+      const theme = active().theme;
+      if (localStorage.getItem('wen-yuuka-notebook-theme') !== theme) {
+        localStorage.setItem('wen-yuuka-notebook-theme', theme);
+      }
+    } catch {
+      // The selected palette still applies to the current page.
+    }
   }
 
   function settleShelf(target, releaseSpeed = 0) {
