@@ -37,8 +37,6 @@
   art: ['images/illustrations/2024-first-illustration.png', '', '', ''],
   memories: ['ふたりの出会いを記念して', '', '', '']
 },
-
-圖片上傳到 image
     {
       name: '	優花のスケッチブック',
       theme: 'silver',
