@@ -5,26 +5,17 @@
   font-display: swap;
 }
 
-@property --accent {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #8b5136;
-}
-@property --wash {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #e5eee3;
-}
 @property --paper-shade {
   syntax: "<number>";
   inherits: true;
   initial-value: 0;
 }
 .illustrations-page {
-  --ink: #34443e;
-  --accent: #8b5136;
-  --wash: #e5eee3;
-  --paper: #faf9f4;
+  --ink: var(--notebook-ink, #283e50);
+  --accent: var(--notebook-accent, #405f77);
+  --wash: var(--notebook-wash, #deebf2);
+  --paper: var(--notebook-paper, #f8f6ef);
+  --paper-edge: var(--notebook-border, #bacbd7);
   --album-title-jp: "Zen Antique Soft", "Hiragino Mincho ProN", "Yu Mincho", serif;
   --album-title-en: "Alegreya Sans", "Trebuchet MS", sans-serif;
   --album-text: "Alegreya Sans", "Zen Kaku Gothic Antique", "Hiragino Sans", sans-serif;
@@ -34,7 +25,7 @@
   min-height: 100vh;
   color: var(--ink);
   background: var(--paper);
-  transition: --wash .52s, --accent .42s;
+  transition: color .35s ease, background-color .35s ease;
   font: 400 16px/1.65 var(--album-text);
 }
 .illustrations-page button { font: inherit; }
@@ -80,7 +71,7 @@
 .album-hero p, .album-slot figcaption, .album-gifts h2, .album-gifts h3, .reader-toolbar strong,
 .leaf-title, #detail-title { font-family: var(--album-title-jp); font-weight: 400; }
 .album-shelf { max-width: 790px; margin: auto; text-align: center; }
-.album-shelf > p { color: #51645a; font-size: 13px; }
+.album-shelf > p { color: var(--accent); font-size: 13px; }
 .album-track {
   position: relative;
   min-height: clamp(290px, 45vw, 375px);
@@ -135,7 +126,7 @@
 .album-cover.phone-cover {
   width: min(70%, 153px); aspect-ratio: 1 / 1.9; padding-inline: 6%;
   border: 7px solid #263733; border-radius: 23px;
-  background: linear-gradient(142deg, #e8f0d6, #96b9b9 55%, #6e918b);
+  background: linear-gradient(142deg, #ecf5fa, var(--cloth) 55%, var(--ribbon));
   box-shadow: 0 0 0 2px #82928b, 0 16px 24px #36483930;
 }
 .phone-cover::before, .phone-mode .right-leaf::before {
@@ -157,7 +148,7 @@
   margin-inline-start: .26em;
   font-size: 1.33em;
 }
-.album-gifts article { padding: 20px 0; border-top: 1px solid #58665735; }
+.album-gifts article { padding: 20px 0; border-top: 1px solid var(--paper-edge); }
 .album-gifts h3 { margin: 0 0 8px; color: var(--accent); }
 .album-gifts p { margin: 0; }
 .album-reader {
@@ -171,7 +162,7 @@
 }
 .album-reader[open] { display: grid; place-items: center; }
 .album-reader::backdrop { background: transparent; }
-.reader-veil { position: absolute; inset: 0; background: #f4f2eaf0; }
+.reader-veil { position: absolute; inset: 0; background: color-mix(in srgb, var(--wash) 94%, transparent); }
 .reader-toolbar, .reader-controls {
   position: absolute; inset-inline: 0; z-index: 6; display: flex; align-items: center;
   justify-content: space-between; gap: 10px; padding-inline: max(14px, calc((100% - 650px) / 2));
@@ -181,7 +172,7 @@
 .album-reader:not(.ready) :is(.reader-toolbar, .reader-controls) { visibility: hidden; }
 .reader-toolbar button, .reader-controls button, .album-detail button {
   min-height: 44px; padding: 7px 12px; border-radius: 9px;
-  border: 1px solid #3d5a4d55; background: #fffdfa; color: inherit; cursor: pointer;
+  border: 1px solid var(--paper-edge); background: var(--paper); color: inherit; cursor: pointer;
 }
 .reader-toolbar button, .reader-controls button {
   display: grid; place-items: center; width: 44px; padding: 0; border-radius: 50%;
@@ -193,7 +184,7 @@
   font-variant-numeric: tabular-nums;
 }
 .illustrations-page :is(.album-track, .album-cover, .album-leaf, dialog button):focus-visible {
-  outline: 2px solid #587669;
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 .illustrations-page :is(.album-track, .album-cover, .album-leaf, dialog button):focus:not(:focus-visible) {
@@ -212,8 +203,8 @@
   padding: clamp(10px, 3vw, 27px);
   padding-bottom: clamp(26px, 4vw, 36px);
   --grid-line: #8a8a8a36;
-  border: 1px solid #dddcd4;
-  color: #34443e;
+  border: 1px solid var(--paper-edge);
+  color: var(--ink);
   background-color: white;
   background-image:
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
@@ -243,7 +234,7 @@
 .folio-right { left: 0; transform: rotateY(-12deg); transform-origin: left center; }
 .leaf-number {
   position: absolute; bottom: clamp(7px, 2vw, 13px);
-  color: #667062; font-size: 12px; font-variant-numeric: tabular-nums;
+  color: var(--accent); font-size: 12px; font-variant-numeric: tabular-nums;
 }
 .folio-left .leaf-number { left: clamp(10px, 3vw, 23px); }
 .folio-right .leaf-number { right: clamp(10px, 3vw, 23px); }
@@ -265,9 +256,38 @@
 .phone-mode :is(.folio-left, .left-leaf) { visibility: hidden; }
 .phone-mode .folio-right { transform: none; }
 .album-leaf[aria-disabled="true"] { cursor: default; }
-.album-detail { width: min(calc(100% - 30px), 530px); max-height: 94dvh; border: 0; border-radius: 15px; padding: 20px; color: inherit; }
-.album-detail::backdrop { background: #27362c70; }
+.album-detail { width: min(calc(100% - 30px), 530px); max-height: 94dvh; border: 0; border-radius: 15px; padding: 20px; color: var(--ink); background: var(--paper); }
+.album-detail::backdrop { background: color-mix(in srgb, var(--ink) 50%, transparent); }
 .album-detail .art-frame { max-width: 60dvh; margin: auto; }
+
+.detail-actions svg { display: none; }
+.album-detail.memory-detail {
+  width: min(calc(100% - 36px), 460px);
+  padding: 0 0 14px;
+  background: transparent;
+}
+.memory-detail #detail-title, .memory-detail .detail-actions span { display: none; }
+.memory-detail .detail-actions { display: flex; justify-content: flex-end; }
+.memory-detail .detail-actions button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+}
+.memory-detail .detail-actions svg { display: block; }
+.memory-detail .detail-actions button:focus-visible {
+  outline-color: #fff;
+  outline-offset: -4px;
+}
+.album-detail.memory-detail .art-frame {
+  max-width: min(420px, 78dvh);
+  padding: 0;
+}
+
 @media (max-width: 620px) {
   .album-track { min-height: clamp(223px, 67vw, 355px); }
   .album-slot { width: 40%; padding-inline: 2%; }
@@ -473,7 +493,7 @@
   overflow: auto;
   font-size: clamp(14px, 3.5vw, 20px);
 }
-.album-detail .art-frame:has(.memory-note) { aspect-ratio: auto; padding-block: 12px; }
+.album-detail.memory-detail .art-frame { aspect-ratio: auto; }
 .reader-notes {
   --note-gap: clamp(24px, 5vw, 76px);
   --note-width: min(208px, calc((100vw - 2 * var(--page)) / 2 - var(--note-gap) - 15px));
