@@ -52,7 +52,7 @@
       name: '記念日',
       label: 'Anniversary',
       cover: 'images/illustrations/notebook04.webp',
-      colors: ['#c3a77f', '#897450', '#78979a', '#f0e8d7', '#536e61'],
+      colors: ['#c3a77f', '#6a7176', '#78979a', '#f0e8d7', '#536e61'],
       pages: ['記念日のイラスト', '記念日の贈りもの', 'ふたりのカード', '記念日の記録']
     },
     {
