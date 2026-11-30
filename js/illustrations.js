@@ -31,40 +31,46 @@
       name: '春のスケッチ',
       label: 'Spring',
       cover: 'images/illustrations/notebook01.webp',
-      colors: ['#c5d4dc', '#9eadb0', '#d9875f', '#e5eee3', '#8b5136'],
-      pages: ['春の色', '小さな花', '春のスケッチ', 'ふたりの絵']
+      colors: ['#b3beaf', '#687d65', '#d9875f', '#e5eee3', '#8b5136'],
+      pages: ['春の色', '小さな花', '春のスケッチ', 'ふたりの絵'],
+      memories: ['', '', '', '']
     },
     {
       name: '誕生日',
       label: 'Birthday',
       cover: 'images/illustrations/notebook02.webp',
       colors: ['#e4a273', '#9b6446', '#6c8c76', '#f5e5d4', '#366e68'],
-      pages: ['誕生日のイラスト', '誕生日のプレゼント', 'バースデーカード', '誕生日の記録']
+      pages: ['誕生日のイラスト', '誕生日のプレゼント', 'バースデーカード', '誕生日の記録'],
+      memories: ['', '', '', '']
     },
     {
       name: '冬のスケッチ',
       label: 'Winter',
       cover: 'images/illustrations/notebook03.webp',
       colors: ['#96b9b9', '#5c7d7b', '#bb795b', '#e1eeee', '#8e513d'],
-      pages: ['冬の空', '冬のスケッチ', 'あたたかい日', '冬の思い出']
+      pages: ['冬の空', '冬のスケッチ', 'あたたかい日', '冬の思い出'],
+      memories: ['', '', '', '']
     },
     {
       name: '記念日',
       label: 'Anniversary',
       cover: 'images/illustrations/notebook04.webp',
-      colors: ['#c3a77f', '#6a7176', '#78979a', '#f0e8d7', '#536e61'],
-      pages: ['記念日のイラスト', '記念日の贈りもの', 'ふたりのカード', '記念日の記録']
+      colors: ['#c3a77f', '#897450', '#78979a', '#f0e8d7', '#536e61'],
+      pages: ['記念日のイラスト', '記念日の贈りもの', 'ふたりのカード', '記念日の記録'],
+      memories: ['', '', '', '']
     },
     {
       name: 'スマホの絵',
       label: 'Our drawings',
       phone: true,
       colors: ['#96b9b9', '#39524d', '#c3a77f', '#e1efeb', '#367673'],
-      pages: ['ふたりで描いた絵', 'スマホのお絵描き', '小さなスケッチ', 'ふたりの作品']
+      pages: ['ふたりで描いた絵', 'スマホのお絵描き', '小さなスケッチ', 'ふたりの作品'],
+      memories: ['', '', '', '']
     }
   ];
 
   // 可在各本畫冊的資料中加入 cover: 'images/cover.webp'
+  // 每頁可在 memories 陣列中填入註記，順序與 pages 相同。可用 \n 換行。
   // 以及 art: ['images/page-1.webp', '', '', '']。空字串代表空白頁。
 
   const find = selector => document.querySelector(selector);
@@ -76,10 +82,15 @@
   const lid = find('.book-lid');
   const left = find('.left-leaf');
   const right = find('.right-leaf');
-  const spine = find('.book-spine');
+  const leftFolio = find('.folio-left .leaf-number');
+  const rightFolio = find('.folio-right .leaf-number');
+  const pageNumber = find('#page-number');
   const shadow = find('.paper-shadow');
   const veil = find('.reader-veil');
   const detail = find('.album-detail');
+  const notes = find('.reader-notes');
+  const noteLeft = find('.reader-note-left');
+  const noteRight = find('.reader-note-right');
   const close = find('#close-book');
   const prev = find('#prev-page');
   const next = find('#next-page');
@@ -134,38 +145,9 @@
 
     paintColors(cover, item);
 
-        if (!item.phone) {
-      const filenames = [
-        'notebook01.webp',
-        'notebook02.webp',
-        'notebook03.webp',
-        'notebook04.webp'
-      ];
-
-      const filename = filenames[albums.indexOf(item)];
-
-      if (filename) {
-        const image = document.createElement('img');
-        image.alt = '';
-        image.draggable = false;
-        image.style.cssText = `
-          position: absolute;
-          inset: 0;
-          z-index: 1;
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          border-radius: inherit;
-          pointer-events: none;
-        `;
-
-        image.addEventListener('load', () => {
-          cover.append(image);
-          label.style.visibility = 'hidden';
-        }, { once: true });
-
-        image.src = 'images/illustrations/' + filename;
-      }
+    if (item.cover && !item.phone) {
+      cover.style.setProperty('--cover-image', 'url(' + JSON.stringify(item.cover) + ')');
+      cover.classList.add('with-image');
     }
 
     return cover;
@@ -183,28 +165,67 @@
     }
   }
 
+  function makeMemoryNote(number) {
+    const note = document.createElement('span');
+    note.className = 'memory-note';
+    note.dataset.paper = ['ribbon', 'grid', 'blue', 'cream'][number % 4];
+
+    const message = document.createElement('span');
+    message.className = 'memory-text';
+    message.dir = 'auto';
+    message.textContent = active().memories?.[number] || '';
+    note.append(message);
+    return note;
+  }
+
+  function renderMemory(slot, number) {
+    const note = makeMemoryNote(number);
+    if (!active().memories?.[number]) {
+      note.setAttribute('aria-hidden', 'true');
+      slot.replaceChildren(note);
+      return;
+    }
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'reader-note-button';
+    button.setAttribute('aria-label', `${active().pages[number]}の思い出を読む`);
+    button.append(note);
+    button.addEventListener('click', () => openDetail(number, true));
+    slot.replaceChildren(button);
+  }
+
   function paintLeaf(leaf, number) {
     leaf.innerHTML = `
       <span class="leaf-title"></span>
       <span class="art-frame"></span>
-      <small class="leaf-number"></small>
     `;
 
     leaf.querySelector('.leaf-title').textContent = active().pages[number];
-    leaf.querySelector('.leaf-number').textContent = String(number + 1).padStart(2, '0');
+    const hasArt = Boolean(active().art?.[number]);
+    if (leaf instanceof HTMLButtonElement) {
+      leaf.setAttribute('aria-disabled', String(!hasArt));
+      leaf.tabIndex = hasArt ? 0 : -1;
+    }
     showArt(leaf.querySelector('.art-frame'), number);
   }
 
   function render() {
     const step = active().phone ? 1 : 2;
+    const last = page + step - 1;
     paintLeaf(left, page);
-    paintLeaf(right, page + step - 1);
+    paintLeaf(right, last);
+    if (step === 2) renderMemory(noteLeft, page);
+    else noteLeft.replaceChildren();
+    renderMemory(noteRight, last);
 
     prev.disabled = page === 0;
     next.disabled = page + step >= active().pages.length;
 
-    const visiblePages = step === 1 ? page + 1 : `${page + 1}–${page + 2}`;
-    find('#page-number').textContent = `${visiblePages} / ${active().pages.length}`;
+    leftFolio.textContent = String(page + 1).padStart(2, '0');
+    rightFolio.textContent = String(last + 1).padStart(2, '0');
+    const visiblePages = step === 1 ? page + 1 : `${page + 1}–${last + 1}`;
+    pageNumber.textContent = `${visiblePages} / ${active().pages.length}`;
   }
 
   function sound(paper = false) {
@@ -283,8 +304,7 @@
 
     return [
       motion(lid, { transform: 'rotateY(180deg)' }, { transform: 'rotateY(12deg)' }),
-      motion(right, { transform: 'rotateY(0deg)' }, { transform: 'rotateY(-12deg)' }),
-      motion(spine, { opacity: 0 }, { opacity: .56 })
+      motion(right, { transform: 'rotateY(0deg)' }, { transform: 'rotateY(-12deg)' })
     ];
   }
 
@@ -304,7 +324,6 @@
     jacket = makeCover(active(), false);
     lid.append(jacket);
     lid.style.transform = 'rotateY(180deg)';
-    spine.style.opacity = '0';
     book.style.transform = '';
 
     reader.showModal();
@@ -363,6 +382,18 @@
     }
   }
 
+  function retractNotes() {
+    return [...notes.querySelectorAll('.reader-note-slot > *')].map(note => {
+      const current = getComputedStyle(note);
+      const x = current.getPropertyValue('--from-x').trim();
+      const y = current.getPropertyValue('--from-y').trim();
+      return play(note, [
+        { translate: current.translate, scale: current.scale, opacity: current.opacity },
+        { translate: `${x} ${y}`, scale: '.35', opacity: 0 }
+      ], 300, 'cubic-bezier(.55,0,.8,.35)');
+    });
+  }
+
   async function turn(direction) {
     const step = active().phone ? 1 : 2;
     const target = page + step * direction;
@@ -371,17 +402,31 @@
       return;
     }
 
-    if (!active().phone) sound(true);
+    busy = true;
+    const focusedControl = document.activeElement;
+    const retract = reduced.matches ? [] : retractNotes();
+    notes.inert = true;
 
-    if (active().phone || reduced.matches) {
+    try {
+      await finish(retract);
+
+      if (!active().phone) {
+        sound(true);
+        if (!reduced.matches) await flipPaper(target, direction);
+      }
+    } finally {
       page = target;
       render();
-      return;
+      cancel(retract);
+      notes.inert = false;
+      if (focusedControl === prev && prev.disabled) next.focus({ preventScroll: true });
+      if (focusedControl === next && next.disabled) prev.focus({ preventScroll: true });
+      busy = false;
     }
+  }
 
-    busy = true;
+  async function flipPaper(target, direction) {
     const forward = direction > 0;
-
     const sheet = document.createElement('div');
     sheet.className = 'paper-turn';
     sheet.setAttribute('aria-hidden', 'true');
@@ -389,10 +434,10 @@
     sheet.style.transformOrigin = forward ? 'left center' : 'right center';
 
     const front = document.createElement('div');
-    front.className = 'album-leaf';
+    front.className = 'album-leaf ' + (forward ? 'sheet-right' : 'sheet-left');
 
     const back = document.createElement('div');
-    back.className = 'album-leaf back';
+    back.className = 'album-leaf back ' + (forward ? 'sheet-left' : 'sheet-right');
 
     paintLeaf(front, page + (forward ? 1 : 0));
     paintLeaf(back, target + (forward ? 0 : 1));
@@ -421,22 +466,14 @@
       play(shadow, frames.map(({ drift, fade }) => ({
         transform: `translateX(${drift * .58}px)`,
         opacity: .88 * fade
-      })), 1120),
-
-      play(spine, frames.map(({ drift, fade }) => ({
-        transform: `translateX(${drift * .18}px)`,
-        opacity: .56 + .25 * fade
       })), 1120)
     ];
 
     try {
       await finish(motions);
     } finally {
-      page = target;
-      render();
       sheet.remove();
       cancel(motions);
-      busy = false;
     }
   }
 
@@ -466,15 +503,15 @@
     });
   }
 
-  function showDetail(leaf, offset) {
-    leaf.addEventListener('click', () => {
-      if (busy) return;
+  function openDetail(number, memory = false) {
+    if (busy || detail.open) return;
+    if (!memory && !active().art?.[number]) return;
 
-      const number = page + offset();
-      find('#detail-title').textContent = active().pages[number];
-      showArt(detail.querySelector('.art-frame'), number);
-      detail.showModal();
-    });
+    const frame = detail.querySelector('.art-frame');
+    find('#detail-title').textContent = active().pages[number];
+    if (memory) frame.replaceChildren(makeMemoryNote(number));
+    else showArt(frame, number);
+    detail.showModal();
   }
 
   let offset = 0;
@@ -723,8 +760,8 @@
   compactShelf.addEventListener('change', syncShelf);
 
   swipe(book, turn);
-  showDetail(left, () => 0);
-  showDetail(right, () => active().phone ? 0 : 1);
+  left.addEventListener('click', () => openDetail(page));
+  right.addEventListener('click', () => openDetail(page + (active().phone ? 0 : 1)));
 
   reader.addEventListener('cancel', event => {
     event.preventDefault();
