@@ -607,3 +607,8 @@ html[data-notebook-theme="phone"] .illustrations-page {
   --notebook-wash: #d3e4ed;
   --notebook-accent: #365f72;
 }
+/* 讓書頁上的插圖更大 */
+.album-leaf:has(.art-frame img) {
+  padding-inline: 8px;
+  gap: 4px;
+}
