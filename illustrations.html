@@ -7,17 +7,17 @@
   <title>Illustrations &amp; Gifts</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&amp;family=DM+Sans:wght@400;600;700;800&amp;family=Noto+Sans+JP:wght@400;600;800&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&amp;family=Zen+Antique+Soft&amp;family=Zen+Kaku+Gothic+Antique:wght@400;500&amp;display=swap">
   <link rel="stylesheet" href="css/navigation.css">
-  <link rel="stylesheet" href="css/illustrations.css?v=covers-1">
+  <link rel="stylesheet" href="css/illustrations.css">
 </head>
 <body class="illustrations-page">
   <main class="album-main">
     <header class="album-hero">
       <p>ふたりの絵と贈りもの</p>
-      <h1>
+      <h1 lang="en">
         <span class="album-title-print">Illustrations</span>
-        <span class="album-title-script">&amp; Gifts</span>
+        <span class="album-title-accent">&amp; Gifts</span>
       </h1>
     </header>
 
@@ -28,7 +28,7 @@
     </section>
 
     <section class="album-gifts" aria-labelledby="gift-title">
-      <h2 id="gift-title">贈りもの <span class="gift-title-script" lang="en" aria-hidden="true">Gifts</span></h2>
+      <h2 id="gift-title">贈りもの <span class="gift-title-accent" lang="en" aria-hidden="true">Gifts</span></h2>
       <article><h3>文から優花へ</h3><p>まだ写真はありません。</p></article>
       <article><h3>優花から文へ</h3><p>まだ写真はありません。</p></article>
     </section>
@@ -38,7 +38,12 @@
     <div class="reader-veil"></div>
     <div class="reader-toolbar">
       <strong id="album-title"></strong>
-      <button type="button" id="close-book">本を閉じる</button>
+      <button type="button" id="close-book" aria-label="本を閉じる">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18"/>
+        </svg>
+      </button>
     </div>
 
     <div class="album-book">
@@ -46,14 +51,32 @@
         <button type="button" class="album-leaf left-leaf"></button>
       </div>
       <button type="button" class="album-leaf right-leaf"></button>
-      <div class="book-spine" aria-hidden="true"></div>
+      <div class="book-folios" aria-hidden="true">
+        <span class="folio folio-left"><small class="leaf-number"></small></span>
+        <span class="folio folio-right"><small class="leaf-number"></small></span>
+      </div>
       <div class="paper-shadow" aria-hidden="true"></div>
     </div>
 
+    <div class="reader-notes">
+      <div class="reader-note-slot reader-note-left"></div>
+      <div class="reader-note-slot reader-note-right"></div>
+    </div>
+
     <div class="reader-controls">
-      <button type="button" id="prev-page">前のページ</button>
+      <button type="button" id="prev-page" aria-label="前のページ">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m15 5-7 7 7 7"/>
+        </svg>
+      </button>
       <output id="page-number" aria-live="polite"></output>
-      <button type="button" id="next-page">次のページ</button>
+      <button type="button" id="next-page" aria-label="次のページ">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m9 5 7 7-7 7"/>
+        </svg>
+      </button>
     </div>
   </dialog>
 
@@ -62,19 +85,21 @@
     <h2 id="detail-title"></h2>
     <div class="art-frame"></div>
   </dialog>
-<audio id="bgm" src="music/Light%20song.mp3" loop preload="none"></audio>
 
-<button id="bgm-toggle" class="illustrations-bgm" type="button"
-  aria-label="背景音楽" aria-pressed="false" aria-controls="bgm">
-  <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
-    stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-    stroke-linejoin="round" aria-hidden="true">
-    <path d="M3 9v6h4l5 4V5L7 9H3Z"/>
-    <path class="bgm-on" d="M15 9a4 4 0 0 1 0 6m2.5-8a7 7 0 0 1 0 10"/>
-    <path class="bgm-off" d="m16 10 5 5m0-5-5 5"/>
-  </svg>
-</button>
+  <audio id="bgm" src="music/Light%20song.mp3" loop preload="none"></audio>
+
+  <button id="bgm-toggle" class="illustrations-bgm" type="button"
+    aria-label="背景音楽" aria-pressed="false" aria-controls="bgm">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
+      stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+      stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M3 9v6h4l5 4V5L7 9H3Z"/>
+      <path class="bgm-on" d="M15 9a4 4 0 0 1 0 6m2.5-8a7 7 0 0 1 0 10"/>
+      <path class="bgm-off" d="m16 10 5 5m0-5-5 5"/>
+    </svg>
+  </button>
+
   <script src="js/navigation.js"></script>
-  <script src="js/illustrations.js?v=covers-1"></script>
+  <script src="js/illustrations.js"></script>
 </body>
 </html>
