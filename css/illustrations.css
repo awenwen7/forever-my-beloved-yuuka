@@ -612,3 +612,51 @@ html[data-notebook-theme="phone"] .illustrations-page {
   padding-inline: 8px;
   gap: 4px;
 }
+/* 書頁上的插圖：縮小留白，讓圖更大 */
+.album-leaf:has(.art-frame img) {
+  padding-inline: 5px;
+  gap: 3px;
+}
+
+/* 插圖放大：透明底，和便利貼一樣用 × 關閉 */
+.album-detail:not(.memory-detail) {
+  width: min(calc(100% - 24px), 1100px);
+  padding: 0 0 8px;
+  background: transparent;
+}
+
+.album-detail:not(.memory-detail) #detail-title,
+.album-detail:not(.memory-detail) .detail-actions span {
+  display: none;
+}
+
+.album-detail:not(.memory-detail) .detail-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.album-detail:not(.memory-detail) .detail-actions button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+}
+
+.album-detail:not(.memory-detail) .detail-actions svg {
+  display: block;
+}
+
+.album-detail:not(.memory-detail) .art-frame {
+  max-width: none;
+}
+
+.album-detail:not(.memory-detail) .art-frame img {
+  width: 100%;
+  height: auto;
+  max-height: 82dvh;
+  object-fit: contain;
+}
