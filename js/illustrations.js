@@ -30,24 +30,28 @@
     {
       name: '春のスケッチ',
       label: 'Spring',
+      cover: 'images/illustrations/notebook01.webp',
       colors: ['#b3beaf', '#687d65', '#d9875f', '#e5eee3', '#8b5136'],
       pages: ['春の色', '小さな花', '春のスケッチ', 'ふたりの絵']
     },
     {
       name: '誕生日',
       label: 'Birthday',
+      cover: 'images/illustrations/notebook02.webp',
       colors: ['#e4a273', '#9b6446', '#6c8c76', '#f5e5d4', '#366e68'],
       pages: ['誕生日のイラスト', '誕生日のプレゼント', 'バースデーカード', '誕生日の記録']
     },
     {
       name: '冬のスケッチ',
       label: 'Winter',
+      cover: 'images/illustrations/notebook03.webp',
       colors: ['#96b9b9', '#5c7d7b', '#bb795b', '#e1eeee', '#8e513d'],
       pages: ['冬の空', '冬のスケッチ', 'あたたかい日', '冬の思い出']
     },
     {
       name: '記念日',
       label: 'Anniversary',
+      cover: 'images/illustrations/notebook04.webp',
       colors: ['#c3a77f', '#897450', '#78979a', '#f0e8d7', '#536e61'],
       pages: ['記念日のイラスト', '記念日の贈りもの', 'ふたりのカード', '記念日の記録']
     },
