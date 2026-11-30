@@ -1088,9 +1088,73 @@ input {
     letter-spacing: 1px;
     transform: none;
 }
-}  
+} 
+    /* =========================================
+   BACKGROUND MUSIC BUTTON
+========================================= */
+
+.bgm-toggle {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #555653;
+    color: #F8F7F2;
+
+    border: 1px solid #777873;
+    border-radius: 50%;
+
+    font-size: 17px;
+    cursor: pointer;
+
+    box-shadow: 0 4px 16px rgba(40, 38, 34, .15);
+
+    z-index: 999;
+
+    transition:
+        transform .25s ease,
+        background .25s ease,
+        color .25s ease;
+}
+
+.bgm-toggle:hover {
+    transform: scale(1.08);
+    background: #777873;
+}
+
+.bgm-toggle:active {
+    transform: scale(.88);
+}
+
+.bgm-toggle[aria-pressed="true"] {
+    background: #F8F7F2;
+    color: #555653;
+    border-color: #D4D3CC;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+    .bgm-toggle {
+        right: 16px;
+        bottom: calc(20px + env(safe-area-inset-bottom));
+
+        width: 42px;
+        height: 42px;
+
+        font-size: 15px;
+    }
+}
 </style>
     <link rel="stylesheet" href="css/navigation.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body
@@ -1561,5 +1625,57 @@ renderMovies();
     <i class="fa-solid fa-volume-xmark"></i>
 
 </button>
+    <script>
+/* =========================================
+   BACKGROUND MUSIC
+========================================= */
+
+(() => {
+    const bgm = document.getElementById("bgm");
+    const bgmToggle = document.getElementById("bgm-toggle");
+    const bgmIcon = bgmToggle.querySelector("i");
+
+    bgm.volume = 0.3;
+
+    function updateMusicButton() {
+        const isPlaying = !bgm.paused;
+
+        bgmToggle.setAttribute(
+            "aria-pressed",
+            String(isPlaying)
+        );
+
+        bgmToggle.setAttribute(
+            "aria-label",
+            isPlaying
+                ? "背景音楽を停止"
+                : "背景音楽を再生"
+        );
+
+        bgmIcon.className = isPlaying
+            ? "fa-solid fa-volume-high"
+            : "fa-solid fa-volume-xmark";
+    }
+
+    bgmToggle.addEventListener("click", async () => {
+        if (bgm.paused) {
+            try {
+                await bgm.play();
+            } catch (error) {
+                console.error("BGM playback failed:", error);
+            }
+        } else {
+            bgm.pause();
+        }
+
+        updateMusicButton();
+    });
+
+    bgm.addEventListener("play", updateMusicButton);
+    bgm.addEventListener("pause", updateMusicButton);
+
+    updateMusicButton();
+})();
+</script>
 </body>
 </html>
