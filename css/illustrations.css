@@ -664,8 +664,8 @@ html[data-notebook-theme="phone"] .illustrations-page {
 .album-leaf .art-frame img,
 .album-detail .art-frame img {
   filter:
-    drop-shadow(1px 0 0 #fff)
-    drop-shadow(-1px 0 0 #fff)
-    drop-shadow(0 1px 0 #fff)
-    drop-shadow(0 -1px 0 #fff);
+    drop-shadow(5px 0 0 #fff)
+    drop-shadow(-5px 0 0 #fff)
+    drop-shadow(0 5px 0 #fff)
+    drop-shadow(0 -5px 0 #fff);
 }
