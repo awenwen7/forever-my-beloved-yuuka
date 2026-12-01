@@ -233,19 +233,21 @@
       leaf.tabIndex = hasArt ? 0 : -1;
     }
 
-    showArt(leaf.querySelector('.art-frame'), number);
-
-    if ((leaf === left || leaf === right) && active().videos?.[number]) {
+        if (active().videos?.[number]) {
       const playButton = document.createElement('button');
       playButton.type = 'button';
       playButton.className = 'art-play-button';
       playButton.textContent = '▶';
       playButton.setAttribute('aria-label', '動画を再生');
 
-      playButton.addEventListener('click', event => {
-        event.stopPropagation();
-        openDetail(number, false, undefined, true);
-      });
+      if (leaf === left || leaf === right) {
+        playButton.addEventListener('click', event => {
+          event.stopPropagation();
+          openDetail(number, false, undefined, true);
+        });
+      } else {
+        playButton.inert = true;
+      }
 
       leaf.append(playButton);
     }
