@@ -660,3 +660,12 @@ html[data-notebook-theme="phone"] .illustrations-page {
   max-height: 82dvh;
   object-fit: contain;
 }
+/* 沿著透明 PNG 的輪廓加白邊 */
+.album-leaf .art-frame img,
+.album-detail .art-frame img {
+  filter:
+    drop-shadow(1px 0 0 #fff)
+    drop-shadow(-1px 0 0 #fff)
+    drop-shadow(0 1px 0 #fff)
+    drop-shadow(0 -1px 0 #fff);
+}
