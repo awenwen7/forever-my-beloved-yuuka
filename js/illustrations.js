@@ -163,11 +163,10 @@
     return cover;
   }
 
-  function showArt(frame, number) {
-        const videoPath = active().videos?.[number];
-    frame.classList.toggle('has-video', Boolean(videoPath));
+   function showArt(frame, number, playVideo = false) {
+    const videoPath = active().videos?.[number];
 
-    if (videoPath && frame.closest('.album-detail')) {
+    if (playVideo && videoPath) {
       const video = document.createElement('video');
       video.src = videoPath;
 
@@ -576,7 +575,7 @@
     openDetail(number, memory, origin);
   }
 
-  function openDetail(number, memory = false, origin) {
+    function openDetail(number, memory = false, origin, playVideo = false) {
     if (busy || detail.open) return;
     if (!memory && !active().art?.[number]) return;
 
@@ -584,7 +583,7 @@
     find('#detail-title').textContent = active().pages[number];
     detail.classList.toggle('memory-detail', memory);
     if (memory) frame.replaceChildren(makeMemoryNote(number));
-    else showArt(frame, number);
+    else showArt(frame, number, playVideo);
     detail.showModal();
 
     if (!origin) return;
