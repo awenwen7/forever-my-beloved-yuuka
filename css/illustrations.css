@@ -669,3 +669,25 @@ html[data-notebook-theme="phone"] .illustrations-page {
     drop-shadow(0 3px 0.7px #fff)
     drop-shadow(0 -3px 0.7px #fff);
 }
+/* 放大便利貼的捲軸 */
+.album-detail.memory-detail .memory-text {
+  overflow: auto;
+  padding-inline-end: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: #8fa8bb transparent;
+}
+
+@supports not (scrollbar-color: auto) {
+  .album-detail.memory-detail .memory-text::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  .album-detail.memory-detail .memory-text::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .album-detail.memory-detail .memory-text::-webkit-scrollbar-thumb {
+    background: #8fa8bb;
+    border-radius: 999px;
+  }
+}
