@@ -232,7 +232,7 @@
       leaf.setAttribute('aria-disabled', String(!hasArt));
       leaf.tabIndex = hasArt ? 0 : -1;
     }
-
+    showArt(leaf.querySelector('.art-frame'), number);
         if (active().videos?.[number]) {
       const playButton = document.createElement('button');
       playButton.type = 'button';
