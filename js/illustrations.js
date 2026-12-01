@@ -593,12 +593,15 @@
     const x = origin.left + (origin.width - end.width) / 2 - end.left;
     const y = origin.top + (origin.height - end.height) / 2 - end.top;
     const scale = clamp(origin.width / end.width, .2, .7);
+    const isTouch = window.matchMedia('(pointer: coarse)').matches;  
     const motion = play(detail, [
       { transform: `translate(${x}px, ${y}px) scale(${scale})`, opacity: .4 },
       { transform: 'translate(0, -3px) scale(1.045)', opacity: 1, offset: .68 },
       { transform: 'translate(0, 1px) scale(.985)', opacity: 1, offset: .86 },
       { transform: 'none', opacity: 1 }
-    ], 470, 'cubic-bezier(.18,.74,.3,1)');
+    ], isTouch ? 380 : 470, isTouch
+  ? 'cubic-bezier(.35, 0, .4, 1)'
+  : 'cubic-bezier(.18,.74,.3,1)');
     detail.addEventListener('close', () => motion.cancel(), { once: true });
   }
 
