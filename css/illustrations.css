@@ -733,3 +733,24 @@ html[data-notebook-theme="phone"] .illustrations-page {
 :is(.right-leaf, .sheet-right) .leaf-number {
   right: 12px;
 }
+.album-leaf .art-play-button {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0 0 0 2px;
+  box-sizing: border-box;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--accent);
+  box-shadow: 0 4px 14px #33281420;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
