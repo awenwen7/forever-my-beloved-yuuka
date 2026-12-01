@@ -703,25 +703,6 @@ html[data-notebook-theme="phone"] .illustrations-page {
   position: relative;
 }
 
-.album-leaf .art-frame.has-video::after {
-  content: "▶";
-  position: absolute;
-  left: 50%;
-  bottom: 10px;
-  transform: translateX(-50%);
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  padding-left: 2px;
-  box-sizing: border-box;
-  border: 1px solid #ffffffb3;
-  border-radius: 50%;
-  background: #283e50d9;
-  color: #fff;
-  pointer-events: none;
-}
-
 .album-detail .art-frame:has(video) {
   aspect-ratio: auto;
   border: 0;
