@@ -110,5 +110,21 @@
 
   <script src="js/navigation.js"></script>
   <script src="js/illustrations.js"></script>
+  <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+  <defs>
+    <filter id="soft-art-outline" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.5" result="softAlpha"/>
+      <feComponentTransfer in="softAlpha" result="outlineMask">
+        <feFuncA type="linear" slope="5" intercept="-0.55"/>
+      </feComponentTransfer>
+      <feFlood flood-color="white" result="white"/>
+      <feComposite in="white" in2="outlineMask" operator="in" result="outline"/>
+      <feMerge>
+        <feMergeNode in="outline"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+</svg>
 </body>
 </html>
