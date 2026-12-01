@@ -113,9 +113,10 @@
   <svg width="0" height="0" aria-hidden="true" style="position: absolute">
   <defs>
     <filter id="soft-art-outline" x="-10%" y="-10%" width="120%" height="120%">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="1.5" result="softAlpha"/>
+      <feMorphology in="SourceAlpha" operator="dilate" radius="3" result="expandedAlpha"/>
+      <feGaussianBlur in="expandedAlpha" stdDeviation="0.7" result="softAlpha"/>
       <feComponentTransfer in="softAlpha" result="outlineMask">
-        <feFuncA type="linear" slope="5" intercept="-0.55"/>
+        <feFuncA type="linear" slope="4" intercept="-1.5"/>
       </feComponentTransfer>
       <feFlood flood-color="white" result="white"/>
       <feComposite in="white" in2="outlineMask" operator="in" result="outline"/>
