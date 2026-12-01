@@ -69,7 +69,7 @@
   font-size: .66em;
 }
 .album-hero p, .album-slot figcaption, .album-gifts h2, .album-gifts h3, .reader-toolbar strong,
-.leaf-title, #detail-title { font-family: var(--album-title-jp); font-weight: 400; }
+.leaf-title, #detail-title { font-family: var(--album-title-jp); font-weight: 400; white-space: pre-line;}
 .album-shelf { max-width: 790px; margin: auto; text-align: center; }
 .album-shelf > p { color: var(--accent); font-size: 13px; }
 .album-track {
