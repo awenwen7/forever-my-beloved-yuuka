@@ -35,6 +35,7 @@
   colors: ['#c0d2df', '#637f93', '#8daabc'],
   pages: ['୨୧✧⋆♡2024♡⋆✧୨୧\nふたりの物語のはじまり', '୨୧✧⋆♡2024♡⋆✧୨୧\n初めて祝った誕生日', '春のスケッチ', 'ふたりの絵'],
   art: ['images/illustrations/2024-first-illustration.png', 'images/illustrations/2024-birthday.png', '', ''],
+  videos: ['', 'images/illustrations/2024-birthday.mp4', '', ''],
   memories: ['優花優花と連絡先を交換して、友達になってから初めて描いた絵。夏休みの間、ずっと一緒に過ごしてくれた優花優花に、ありがとうの気持ちを込めて描いた一枚。優花のおかげでpeachとも出会い、三人でたくさんの思い出をつくることができた。今でも大切な、あの夏の思い出。', '連絡先を交換したばかりの頃、優花優花のXのIDを見て、誕生日がいつか当てたんだ！ʕ ◦`꒳´◦ʔ誕生日まであと一週間もなかったから、短いアニメーションを作ってお祝いしたよ。あの頃はまだ毎日メッセージを送り合うほどじゃなかったから、いきなりお祝いしたらびっくりさせちゃうかな、距離を縮めすぎって思われないかなって、送る前はちょっとドキドキしてた(๑•́︿•̀๑)でもでも、楽しくお祝いできて、本当によかった！ 優花優花ありがとうね！！♡⋆˙✩( ⸝⸝⸝^ ^)(> <⸝⸝⸝ )✩˙⋆♡', '', '']
 },
     {
@@ -163,6 +164,27 @@
   }
 
   function showArt(frame, number) {
+        const videoPath = active().videos?.[number];
+    frame.classList.toggle('has-video', Boolean(videoPath));
+
+    if (videoPath && frame.closest('.album-detail')) {
+      const video = document.createElement('video');
+      video.src = videoPath;
+
+      const poster = active().art?.[number];
+      if (poster) video.poster = poster;
+
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'metadata';
+      frame.replaceChildren(video);
+
+      detail.addEventListener('close', () => video.pause(), { once: true });
+      video.play().catch(() => {
+        // 手機若擋住自動播放，可點影片內的播放鍵。
+      });
+      return;
+    }
     const path = active().art?.[number];
     frame.replaceChildren();
 
