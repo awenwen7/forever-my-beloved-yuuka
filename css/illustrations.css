@@ -699,3 +699,56 @@ html[data-notebook-theme="phone"] .illustrations-page {
     border-radius: 999px;
   }
 }
+.album-leaf .art-frame.has-video {
+  position: relative;
+}
+
+.album-leaf .art-frame.has-video::after {
+  content: "▶";
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding-left: 2px;
+  box-sizing: border-box;
+  border: 1px solid #ffffffb3;
+  border-radius: 50%;
+  background: #283e50d9;
+  color: #fff;
+  pointer-events: none;
+}
+
+.album-detail .art-frame:has(video) {
+  aspect-ratio: auto;
+  border: 0;
+}
+
+.album-detail .art-frame video {
+  display: block;
+  width: 100%;
+  max-height: 75dvh;
+  object-fit: contain;
+}
+/* 隱藏原本獨立顯示的書角頁碼 */
+.album-book .book-folios {
+  display: none;
+}
+
+/* 讓頁碼定位在實際翻動的紙張上 */
+.album-leaf .leaf-number {
+  position: absolute;
+  bottom: 10px;
+  pointer-events: none;
+}
+
+:is(.left-leaf, .sheet-left) .leaf-number {
+  left: 12px;
+}
+
+:is(.right-leaf, .sheet-right) .leaf-number {
+  right: 12px;
+}
