@@ -233,6 +233,10 @@
       leaf.tabIndex = hasArt ? 0 : -1;
     }
     showArt(leaf.querySelector('.art-frame'), number);
+        const pageLabel = document.createElement('small');
+    pageLabel.className = 'leaf-number';
+    pageLabel.textContent = String(number + 1).padStart(2, '0');
+    leaf.append(pageLabel);
   }
 
   function render() {
