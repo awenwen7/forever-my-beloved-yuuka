@@ -220,20 +220,38 @@
     slot.replaceChildren(button);
   }
 
-  function paintLeaf(leaf, number) {
+    function paintLeaf(leaf, number) {
     leaf.innerHTML = `
       <span class="leaf-title"></span>
       <span class="art-frame"></span>
     `;
 
     leaf.querySelector('.leaf-title').textContent = active().pages[number];
+
     const hasArt = Boolean(active().art?.[number]);
     if (leaf instanceof HTMLButtonElement) {
       leaf.setAttribute('aria-disabled', String(!hasArt));
       leaf.tabIndex = hasArt ? 0 : -1;
     }
+
     showArt(leaf.querySelector('.art-frame'), number);
-        const pageLabel = document.createElement('small');
+
+    if ((leaf === left || leaf === right) && active().videos?.[number]) {
+      const playButton = document.createElement('button');
+      playButton.type = 'button';
+      playButton.className = 'art-play-button';
+      playButton.textContent = '▶';
+      playButton.setAttribute('aria-label', '動画を再生');
+
+      playButton.addEventListener('click', event => {
+        event.stopPropagation();
+        openDetail(number, false, undefined, true);
+      });
+
+      leaf.append(playButton);
+    }
+
+    const pageLabel = document.createElement('small');
     pageLabel.className = 'leaf-number';
     pageLabel.textContent = String(number + 1).padStart(2, '0');
     leaf.append(pageLabel);
