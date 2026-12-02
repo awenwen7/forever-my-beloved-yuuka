@@ -759,6 +759,13 @@ html[data-notebook-theme="phone"] .illustrations-page {
     filter: none;
   }
 }
-.illustrations-page .album-detail:not(.memory-detail)::backdrop {
-  background-color: rgba(250, 249, 245, 0.55);
+.illustrations-page .album-detail:not(.memory-detail) .detail-actions button {
+  color: #405f77;
+}
+
+.illustrations-page .album-detail:not(.memory-detail) .detail-actions button svg {
+  display: block;
+  width: 21px;
+  height: 21px;
+  stroke: currentColor;
 }
