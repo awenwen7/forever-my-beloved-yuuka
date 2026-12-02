@@ -760,5 +760,5 @@ html[data-notebook-theme="phone"] .illustrations-page {
   }
 }
 .illustrations-page .album-detail:not(.memory-detail)::backdrop {
-  background-color: rgba(40, 62, 80, 0.22);
+  background-color: rgba(250, 249, 245, 0.55);
 }
