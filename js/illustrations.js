@@ -33,7 +33,7 @@
   label: 'Spring',
   cover: 'images/illustrations/notebook01.webp',
   colors: ['#c0d2df', '#637f93', '#8daabc'],
-  pages: ['୨୧✧⋆♡2024♡⋆✧୨୧\nふたりの物語のはじまり', '୨୧✧⋆♡2024♡⋆✧୨୧\n初めて祝った誕生日', '୨୧✧⋆♡2024♡⋆✧୨୧\n三人のハロウィン', '୨୧✧⋆♡2024♡⋆✧୨୧\nふたりの物語のはじまり'],
+  pages: ['୨୧✧⋆♡2024♡⋆✧୨୧\nふたりの物語のはじまり', '୨୧✧⋆♡2024♡⋆✧୨୧\n初めて祝った誕生日', '୨୧✧⋆♡2024♡⋆✧୨୧\n三人のハロウィン', '୨୧✧⋆♡2024♡⋆✧୨୧\nℳ𝑒𝓇𝓇𝓎𝒞𝒽𝓇𝒾𝓈𝓉𝓂𝒶𝓈𐂂', '୨୧✧⋆♡2024♡⋆✧୨୧\nℳ𝑒𝓇𝓇𝓎𝒞𝒽𝓇𝒾𝓈𝓉𝓂𝒶𝓈𐂂', '୨୧✧⋆♡2024♡⋆✧୨୧\nℳ𝑒𝓇𝓇𝓎𝒞𝒽𝓇𝒾𝓈𝓉𝓂𝒶𝓈𐂂' ],
   art: ['images/illustrations/2024-first-illustration.png', 'images/illustrations/2024-birthday.png', 'images/illustrations/2024-halloween.png', 'images/illustrations/2024-christmas.png'],
   videos: ['', 'images/illustrations/2024-birthday.mp4', '', ''],
   memories: ['優花優花と連絡先を交換して、友達になってから初めて描いた絵。夏休みの間、ずっと一緒に過ごしてくれた優花優花に、ありがとうの気持ちを込めて描いた一枚。優花のおかげでpeachとも出会い、三人でたくさんの思い出をつくることができた。今でも大切な、あの夏の思い出。',
