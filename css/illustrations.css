@@ -754,3 +754,8 @@ html[data-notebook-theme="phone"] .illustrations-page {
   line-height: 1;
   cursor: pointer;
 }
+@media (pointer: coarse) {
+  .illustrations-page .album-detail:not(.memory-detail) .art-frame img {
+    filter: none;
+  }
+}
