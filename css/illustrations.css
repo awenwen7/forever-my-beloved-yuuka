@@ -758,11 +758,18 @@ html[data-notebook-theme="phone"] .illustrations-page {
   .illustrations-page .album-detail:not(.memory-detail) .art-frame img {
     filter: none;
   }
-}
 .illustrations-page .album-detail:not(.memory-detail) .detail-actions button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  box-sizing: border-box;
+  border: 1px solid #bacbd7;
+  border-radius: 50%;
+  background: #e6eff5;
   color: #405f77;
 }
-
 .illustrations-page .album-detail:not(.memory-detail) .detail-actions button svg {
   display: block;
   width: 21px;
