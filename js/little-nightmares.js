@@ -179,56 +179,24 @@ function s3({
     })]
   });
 }
-function o3({
-  tape: a
-}) {
-  const [l, o] = Z.useState(!1),
-    [r, c] = Z.useState(!1);
-  return K.jsxs(K.Fragment, {
-    children: [K.jsx("video", {
-      className: "h-full w-full object-contain",
-      src: iu(a.video),
-      poster: iu(a.image),
-      autoPlay: !0,
-      loop: !0,
-      muted: !0,
-      playsInline: !0,
-      preload: "auto",
-      controls: !r && !l,
-      onError: () => o(!0),
-      onPlaying: () => c(!0),
-      onPause: () => c(!1),
-      "aria-label": a.title
-    }), l && K.jsx("span", {
-      className: "absolute inset-x-3 top-1/2 -translate-y-1/2 bg-black/80 p-3 text-center text-sm text-brass",
-      role: "status",
-      children: "動画を読み込めません。ファイル名と形式を確認してください。"
-    })]
-  });
-}
 function r3({
   tape: a,
   switching: l,
   slotRef: o
 }) {
-  var g;
   const [c, d] = Z.useState(0),
-    v = a ? (((g = a.photos) == null ? void 0 : g.length) ?? 0) + 1 : 0;
+    v = a?.photos?.length ?? 0;
   function S(T) {
     const O = c + T;
     l || O < 0 || O >= v || d(O);
   }
   function p(T) {
-    var N;
-    if (!a) return null;
-    const O = (N = a.photos) == null ? void 0 : N[T - 1];
+    const O = a?.photos?.[T];
     return O ? K.jsx("img", {
       className: "h-full w-full object-contain",
       src: iu(O.src),
       alt: O.alt
-    }) : K.jsx(o3, {
-      tape: a
-    });
+    }) : null;
   }
   return K.jsxs("div", {
     className: "tv mx-auto w-full max-w-[590px]",
@@ -306,7 +274,7 @@ function r3({
       }), K.jsxs("span", {
         className: "min-w-16 text-center text-xs text-ash",
         "aria-live": "polite",
-        children: [c === 0 ? "映像" : "写真", " ", c + 1, " / ", v]
+        children: ["写真", " ", c + 1, " / ", v]
       }), K.jsx("button", {
         type: "button",
         onClick: () => S(1),
