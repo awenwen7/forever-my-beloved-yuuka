@@ -126,62 +126,25 @@ main > header::after { background: var(--section-rule); }
 .bgm-control svg { width: 23px; height: 23px; }
 .bgm-control:focus-visible { outline: 2px solid #8bd5e5; outline-offset: 3px; }
 
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  background: #101720f5;
-  color: #e1eaf1;
+body[data-nav-theme="little-nightmares"] {
+  --nav-bg: #101720;
+  --nav-text: #e1eaf1;
+  --nav-accent: #8bd5e5;
+  --nav-blue: #8bd5e5;
 }
-.site-header::after {
-  content: '';
-  display: block;
-  height: 1px;
-  background: var(--section-rule);
-  opacity: .6;
+body[data-nav-theme="little-nightmares"] .site-header {
+  background-color: #101720;
+  color: var(--nav-text);
 }
-.site-header-inner {
-  max-width: 1200px;
-  margin: auto;
-  min-height: 58px;
-  padding: 0 18px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+body[data-nav-theme="little-nightmares"] .side-menu {
+  background-color: #14212d;
+  color: var(--nav-text);
+  border-color: #587287;
 }
-.site-home { font-family: Georgia, serif; white-space: nowrap; }
-.site-navigation { display: flex; align-items: center; gap: clamp(8px, 1.1vw, 15px); }
-.site-navigation a { white-space: nowrap; color: #bacbd8; font-size: .82rem; }
-.site-navigation .section-link, .site-navigation a:hover { color: #a9ecf5; }
-.menu-toggle {
-  display: none;
-  width: 44px;
-  height: 44px;
-  place-content: center;
-  gap: 4px;
-  border: 1px solid #53697c;
-  border-radius: 5px;
-  color: #e1eaf1;
-  background: #182533;
+body[data-nav-theme="little-nightmares"] .menu-overlay { background-color: #060e19b3; }
+body[data-nav-theme="little-nightmares"] :is(.nav-title, .nav-button, .menu-close, .menu-heading, .menu-link) {
+  color: var(--nav-text);
 }
-.menu-toggle span { width: 18px; height: 1px; background: currentColor; }
-.site-header :focus-visible { outline: 2px solid #8bd5e5; outline-offset: 3px; }
-@media (max-width: 1099px) {
-  .menu-toggle { display: grid; }
-  .site-navigation {
-    position: absolute;
-    inset: 100% 0 auto;
-    display: none;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    max-height: calc(100dvh - 60px);
-    overflow-y: auto;
-    padding: 8px 18px;
-    background: #14212d;
-    border-bottom: 1px solid #587287;
-  }
-  .site-navigation[data-open] { display: flex; }
-  .site-navigation a { display: flex; align-items: center; min-height: 44px; }
+body[data-nav-theme="little-nightmares"] .menu-link:is(:hover, .active) {
+  color: var(--nav-accent);
 }
