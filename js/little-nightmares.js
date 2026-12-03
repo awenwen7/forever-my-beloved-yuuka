@@ -306,30 +306,3 @@ function h3() {
   });
 }
 ob.createRoot(document.getElementById("root")).render(K.jsx(h3,{}));
-
-const siteMenuToggle = document.querySelector(".menu-toggle");
-const siteNavigation = document.getElementById("site-navigation");
-
-function setSiteMenuOpen(open) {
-  siteNavigation.toggleAttribute("data-open", open);
-  siteMenuToggle.setAttribute("aria-expanded", String(open));
-  siteMenuToggle.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
-}
-
-siteMenuToggle.addEventListener("click", () => {
-  setSiteMenuOpen(!siteNavigation.hasAttribute("data-open"));
-});
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && siteNavigation.hasAttribute("data-open")) {
-    setSiteMenuOpen(false);
-    siteMenuToggle.focus();
-  }
-});
-document.addEventListener("click", (event) => {
-  if (!(event.target instanceof Element) || !event.target.closest(".site-header")) {
-    setSiteMenuOpen(false);
-  }
-});
-siteNavigation.addEventListener("click", (event) => {
-  if (event.target instanceof Element && event.target.closest("a")) setSiteMenuOpen(false);
-});
