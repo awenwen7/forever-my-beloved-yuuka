@@ -312,7 +312,6 @@ function r3({
           children: K.jsxs("div", {
             className: "screen relative isolate aspect-[4/3] overflow-hidden bg-[#0a151e]",
             children: [photo && K.jsx("button", {
-              key: c,
               type: "button",
               "aria-label": isVideo ? "映像を拡大" : "写真を拡大",
               disabled: l,
@@ -328,6 +327,7 @@ function r3({
                 cursor: "zoom-in"
               },
               children: renderMedia({
+                key: c,
                 style: {
                   display: "block",
                   width: "100%",
@@ -410,14 +410,55 @@ function r3({
         borderRadius: "12px"
       },
       children: [K.jsx("style", {
-        children: ".crt-photo-dialog::backdrop { background: rgba(0, 0, 0, .84); }"
+        children: `
+          .crt-photo-dialog::backdrop { background: rgba(0, 0, 0, .84); }
+          .crt-photo-dialog .memory-nav { display: flex; align-items: center; gap: 10px; }
+          .crt-photo-dialog .memory-nav button {
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            border: 1px solid #59636a;
+            border-radius: 50%;
+            background: transparent;
+            color: inherit;
+            font-size: 26px;
+            line-height: 1;
+            cursor: pointer;
+          }
+          .crt-photo-dialog .memory-nav button[aria-disabled="true"] { opacity: .45; cursor: default; }
+          .crt-photo-dialog .memory-nav button:focus-visible { outline: 2px solid #d7b77f; outline-offset: 2px; }
+          .crt-photo-dialog .memory-nav span { min-width: 54px; text-align: center; font-variant-numeric: tabular-nums; }
+        `
       }), K.jsx("div", {
         style: {
           display: "flex",
-          justifyContent: "flex-end",
+          justifyContent: v > 1 ? "space-between" : "flex-end",
+          alignItems: "center",
+          gap: 12,
           padding: "8px 12px"
         },
-        children: K.jsx("button", {
+        children: [v > 1 && K.jsxs("nav", {
+          className: "memory-nav",
+          "aria-label": "思い出の切り替え",
+          children: [K.jsx("button", {
+            type: "button",
+            onClick: () => S(-1),
+            "aria-label": "前の思い出",
+            "aria-disabled": c === 0 || l,
+            children: "‹"
+          }), K.jsxs("span", {
+            "aria-live": "polite",
+            children: [c + 1, " / ", v]
+          }), K.jsx("button", {
+            type: "button",
+            onClick: () => S(1),
+            "aria-label": "次の思い出",
+            "aria-disabled": c === v - 1 || l,
+            children: "›"
+          })]
+        }), K.jsx("button", {
           type: "button",
           autoFocus: true,
           "aria-label": "閉じる",
@@ -435,8 +476,9 @@ function r3({
             cursor: "pointer"
           },
           children: "×"
-        })
+        })]
       }), renderMedia({
+        key: c,
         src: iu(photo.src),
         alt: photo.alt,
         style: {
@@ -452,13 +494,27 @@ function r3({
           padding: "16px 20px 20px",
           borderTop: "1px solid #39464f"
         },
-        children: [K.jsx("h2", {
+        children: [K.jsxs("h2", {
           style: {
             margin: 0,
             color: "#d7b77f",
-            fontSize: 16
+            fontSize: 16,
+            display: "flex",
+            alignItems: "center",
+            gap: 8
           },
-          children: "📝 思い出メモ"
+          children: [K.jsxs("svg", {
+            width: 18,
+            height: 18,
+            viewBox: "0 0 24 24",
+            fill: "none",
+            stroke: "currentColor",
+            strokeWidth: 1.6,
+            strokeLinecap: "round",
+            strokeLinejoin: "round",
+            "aria-hidden": true,
+            children: [K.jsx("path", { d: "M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6" })]
+          }), "思い出メモ"]
         }), K.jsx("p", {
           style: {
             margin: "8px 0 0",
