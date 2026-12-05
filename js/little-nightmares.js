@@ -131,6 +131,66 @@ const v0 = [{
       alt: "DLC バックステージ",
       note: ""
     }, {
+      src: "../images/little-nightmares/boiler01.webp",
+      alt: "バックステージの思い出 1",
+      note: "（地図を確認中）アローン救出大作戦!!(ง •̀_•́)ง"
+    }, {
+      src: "../images/little-nightmares/boiler02.webp",
+      alt: "バックステージの思い出 2",
+      note: ""
+    }, {
+      src: "../images/little-nightmares/boiler03.webp",
+      alt: "バックステージの思い出 3",
+      note: "ちょっと休憩しよう"
+    }, {
+      src: "../images/little-nightmares/boiler04.webp",
+      alt: "バックステージの思い出 4",
+      note: "（キラキラ⊹˚.⋆(˶ˆ꒳ˆ˵)˚⋆.˚⊹）"
+    }, {
+      src: "../images/little-nightmares/boiler05.webp",
+      alt: "バックステージの思い出 5",
+      note: "この小さくてかわいい部屋、好き₍ᐢ˶ˊ꒳ˋ˶ᐢ₎"
+    }, {
+      src: "../images/little-nightmares/boiler06.webp",
+      alt: "バックステージの思い出 6",
+      note: "実はこの部屋のベッド、寝てみたらちょっと気持ちよさそう"
+    }, {
+      src: "../images/little-nightmares/boiler07.webp",
+      alt: "バックステージの思い出 7",
+      note: "アローン!!!"
+    }, {
+      src: "../images/little-nightmares/boiler08.mp4",
+      alt: "バックステージの思い出 8",
+      note: "ぎゅってしてからまだ1秒も経ってないのに。このおばさん、空気読めないの!?<(｀^´)>"
+    }, {
+      src: "../images/little-nightmares/boiler09.webp",
+      alt: "バックステージの思い出 9",
+      note: "（ぎゅー）(っ˶ᵔ ᵕ ᵔ˶)っ"
+    }, {
+      src: "../images/little-nightmares/boiler10.mp4",
+      alt: "バックステージの思い出 10",
+      note: "おやすみ（*˘ᵕ˘*）"
+    }, {
+      src: "../images/little-nightmares/boiler11.mp4",
+      alt: "バックステージの思い出 11",
+      note: "いい夢見てね"
+    }, {
+      src: "../images/little-nightmares/boiler12.webp",
+      alt: "バックステージの思い出 12",
+      note: "(*˙▿˙*)"
+    }, {
+      src: "../images/little-nightmares/boiler13.webp",
+      alt: "バックステージの思い出 13",
+      note: "おそろいの仮面!!(*ˊ˘ˋ*)"
+    }, {
+      src: "../images/little-nightmares/boiler14.webp",
+      alt: "バックステージの思い出 14",
+      note: "3人で一緒に行こう(˶ᵔ ᵕ ᵔ˶) ᵎᵎ"
+    }, {
+      src: "../images/little-nightmares/boiler15.mp4",
+      alt: "バックステージの思い出 15",
+      note: "꒰୨୧˖(´･ᴗ･`)˖୨୧꒱"
+    }, {
       src: "images/boiler.webp",
       alt: "ボイラー室の配管",
       note: ""
@@ -150,6 +210,22 @@ const v0 = [{
       src: pageMedia.covers.attic,
       alt: "DLC 海岸",
       note: ""
+    }, {
+      src: "../images/little-nightmares/shores01.webp",
+      alt: "海岸の思い出 1",
+      note: "ダイム…どこにいるの？( ˃̣̣̥⌓˂̣̣̥ )"
+    }, {
+      src: "../images/little-nightmares/shores02.mp4",
+      alt: "海岸の思い出 2",
+      note: "（ゴボゴボゴボ）リトルナイトメア II を思い出すね ≋ (´꒳`) ≋"
+    }, {
+      src: "../images/little-nightmares/shores03.mp4",
+      alt: "海岸の思い出 3",
+      note: "えへへ、優花ありがとう♡₊˚ (˶ᵔᵕᵔ˶) ˚♡"
+    }, {
+      src: "../images/little-nightmares/shores04.mp4",
+      alt: "海岸の思い出 4",
+      note: "次の章はどんなお話なんだろう？꒰ঌ(˶ˆᗜˆ˶)໒꒱"
     }, {
       src: "images/attic.webp",
       alt: "屋根裏の灯り",
@@ -201,6 +277,23 @@ function r3({
     v = a?.photos?.length ?? 0;
   const photo = a?.photos?.[c];
   const photoDialog = Z.useRef(null);
+  const isVideo = /\.mp4$/i.test(photo?.src ?? "");
+
+  function renderMedia(props, enlarged = false) {
+    if (!isVideo) return K.jsx("img", props);
+
+    const { alt, ...videoProps } = props;
+    return K.jsx("video", {
+      ...videoProps,
+      "aria-label": alt,
+      playsInline: true,
+      muted: !enlarged,
+      autoPlay: !enlarged,
+      loop: !enlarged,
+      controls: enlarged,
+      preload: enlarged ? "none" : "metadata"
+    });
+  }
   function S(T) {
     const O = c + T;
     l || O < 0 || O >= v || d(O);
@@ -221,7 +314,7 @@ function r3({
             children: [photo && K.jsx("button", {
               key: c,
               type: "button",
-              "aria-label": "写真を拡大",
+              "aria-label": isVideo ? "映像を拡大" : "写真を拡大",
               disabled: l,
               onClick: () => photoDialog.current?.showModal(),
               style: {
@@ -234,7 +327,7 @@ function r3({
                 background: "transparent",
                 cursor: "zoom-in"
               },
-              children: K.jsx("img", {
+              children: renderMedia({
                 style: {
                   display: "block",
                   width: "100%",
@@ -292,7 +385,8 @@ function r3({
     }), photo && K.jsxs("dialog", {
       ref: photoDialog,
       className: "crt-photo-dialog",
-      "aria-label": photo.alt || "写真",
+      "aria-label": photo.alt || (isVideo ? "映像" : "写真"),
+      onClose: event => event.currentTarget.querySelector("video")?.pause(),
       onClick: event => {
         if (event.target === event.currentTarget) {
           const bounds = event.currentTarget.getBoundingClientRect();
@@ -342,7 +436,7 @@ function r3({
           },
           children: "×"
         })
-      }), K.jsx("img", {
+      }), renderMedia({
         src: iu(photo.src),
         alt: photo.alt,
         style: {
@@ -353,7 +447,7 @@ function r3({
           objectFit: "contain",
           background: "#080e14"
         }
-      }), K.jsxs("section", {
+      }, true), K.jsxs("section", {
         style: {
           padding: "16px 20px 20px",
           borderTop: "1px solid #39464f"
@@ -390,7 +484,7 @@ function r3({
       }), K.jsxs("span", {
         className: "min-w-16 text-center text-xs text-ash",
         "aria-live": "polite",
-        children: ["写真", " ", c + 1, " / ", v]
+        children: [isVideo ? "映像" : "写真", " ", c + 1, " / ", v]
       }), K.jsx("button", {
         type: "button",
         onClick: () => S(1),
