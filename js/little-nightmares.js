@@ -78,6 +78,7 @@ Error generating stack: `+i.message+`
           }
         `),()=>{var at;(at=m.current)==null||at.removeAttribute("data-motion-pop-id"),H.contains(Q)&&H.removeChild(Q)}},[l]),K.jsx(P2,{isPresent:l,childRef:m,sizeRef:v,pop:d,children:d===!1?a:Z.cloneElement(a,{ref:g})})}const W2=({children:a,initial:l,isPresent:o,onExitComplete:r,custom:c,presenceAffectsLayout:d,mode:h,anchorX:m,anchorY:v,root:S})=>{const p=Zf(I2),g=Z.useId(),T=Z.useRef(o),O=Z.useRef(r);Kf(()=>{T.current=o,O.current=r});let N=!0,U=Z.useMemo(()=>(N=!1,{id:g,initial:l,isPresent:o,custom:c,onExitComplete:_=>{p.set(_,!0);for(const B of p.values())if(!B)return;r&&r()},register:_=>(p.set(_,!1),()=>{var B;p.delete(_),!T.current&&!p.size&&((B=O.current)==null||B.call(O))})}),[o,p,r]);return d&&N&&(U={...U}),Z.useMemo(()=>{p.forEach((_,B)=>p.set(B,!1))},[o]),Z.useEffect(()=>{!o&&!p.size&&r&&r()},[o]),a=K.jsx(k2,{pop:h==="popLayout",isPresent:o,anchorX:m,anchorY:v,root:S,children:a}),K.jsx(oo.Provider,{value:U,children:a})};function I2(){return new Map}function Qv(a=!0){const l=Z.useContext(oo);if(l===null)return[!0,null];const{isPresent:o,onExitComplete:r,register:c}=l,d=Z.useId();Z.useEffect(()=>{if(a)return c(d)},[a]);const h=Z.useCallback(()=>a&&r&&r(d),[d,r,a]);return!o&&r?[!1,h]:[!0]}const Ys=a=>a.key||"";function a0(a){const l=[];return Z.Children.forEach(a,o=>{Z.isValidElement(o)&&l.push(o)}),l}const $2=({children:a,custom:l,initial:o=!0,onExitComplete:r,presenceAffectsLayout:c=!0,mode:d="sync",propagate:h=!1,anchorX:m="left",anchorY:v="top",root:S})=>{const[p,g]=Qv(h),T=Z.useMemo(()=>a0(a),[a]),O=h&&!p?[]:T.map(Ys),N=Z.useRef(!0),U=Z.useRef(T),_=Zf(()=>new Map),B=Z.useRef(new Set),[L,Y]=Z.useState(T),[q,$]=Z.useState(T);Kf(()=>{N.current=!1,U.current=T;for(let H=0;H<q.length;H++){const at=Ys(q[H]);O.includes(at)?(_.delete(at),B.current.delete(at)):_.get(at)!==!0&&_.set(at,!1)}},[q,O.length,O.join("-")]);const ot=[];if(T!==L){let H=[...T];for(let at=0;at<q.length;at++){const W=q[at],mt=Ys(W);O.includes(mt)||(H.splice(at,0,W),ot.push(W))}return d==="wait"&&ot.length&&(H=ot),$(a0(H)),Y(T),null}const{forceRender:Q}=Z.useContext(Qf);return K.jsx(K.Fragment,{children:q.map(H=>{const at=Ys(H),W=h&&!p?!1:T===q||O.includes(at),mt=()=>{if(B.current.has(at))return;if(_.has(at))B.current.add(at),_.set(at,!0);else return;let At=!0;_.forEach(Wt=>{Wt||(At=!1)}),At&&(Q==null||Q(),$(U.current),h&&(g==null||g()),r&&r())};return K.jsx(W2,{isPresent:W,initial:!N.current||o?void 0:!1,custom:l,presenceAffectsLayout:c,mode:d,root:S,onExitComplete:W?void 0:mt,anchorX:m,anchorY:v,children:H},at)})})},Zv=Z.createContext({strict:!1}),l0={animation:["animate","variants","whileHover","whileTap","exit","whileInView","whileFocus","whileDrag"],exit:["exit"],drag:["drag","dragControls"],focus:["whileFocus"],hover:["whileHover","onHoverStart","onHoverEnd"],tap:["whileTap","onTap","onTapStart","onTapCancel"],pan:["onPan","onPanStart","onPanSessionStart","onPanEnd"],inView:["whileInView","onViewportEnter","onViewportLeave"],layout:["layout","layoutId"]};let u0=!1;function tx(){if(u0)return;const a={};for(const l in l0)a[l]={isEnabled:o=>l0[l].some(r=>!!o[r])};bv(a),u0=!0}function Kv(){return tx(),jA()}function ex(a){const l=Kv();for(const o in a)l[o]={...l[o],...a[o]};bv(l)}const nx=new Set(["animate","exit","variants","initial","style","values","variants","transition","transformTemplate","custom","inherit","onBeforeLayoutMeasure","onAnimationStart","onAnimationComplete","onUpdate","onDragStart","onDrag","onDragEnd","onMeasureDragConstraints","onDirectionLock","onDragTransitionEnd","_dragX","_dragY","onHoverStart","onHoverEnd","onViewportEnter","onViewportLeave","globalTapTarget","propagate","ignoreStrict","viewport"]);function so(a){return a.startsWith("while")||a.startsWith("drag")&&a!=="draggable"||a.startsWith("layout")||a.startsWith("onTap")||a.startsWith("onPan")||a.startsWith("onLayout")||nx.has(a)}let Jv=a=>!so(a);function ix(a){typeof a=="function"&&(Jv=l=>l.startsWith("on")?!so(l):a(l))}try{ix(require("@emotion/is-prop-valid").default)}catch{}function ax(a,l,o){const r={};for(const c in a)c==="values"&&typeof a.values=="object"||de(a[c])||(Jv(c)||o===!0&&so(c)||!l&&!so(c)||a.draggable&&c.startsWith("onDrag"))&&(r[c]=a[c]);return r}const mo=Z.createContext({});function lx(a,l){if(ho(a)){const{initial:o,animate:r}=a;return{initial:o===!1||eu(o)?o:void 0,animate:eu(r)?r:void 0}}return a.inherit!==!1?l:{}}function ux(a){const{initial:l,animate:o}=lx(a,Z.useContext(mo));return Z.useMemo(()=>({initial:l,animate:o}),[s0(l),s0(o)])}function s0(a){return Array.isArray(a)?a.join(" "):a}const vh=()=>({style:{},transform:{},transformOrigin:{},vars:{}});function Fv(a,l,o){for(const r in l)!de(l[r])&&!Ov(r,o)&&(a[r]=l[r])}function sx({transformTemplate:a},l){return Z.useMemo(()=>{const o=vh();return yh(o,l,a),Object.assign({},o.vars,o.style)},[l])}function ox(a,l){const o=a.style||{},r={};return Fv(r,o,a),Object.assign(r,sx(a,l)),r}function rx(a,l){const o={},r=ox(a,l);return a.drag&&a.dragListener!==!1&&(o.draggable=!1,r.userSelect=r.WebkitUserSelect=r.WebkitTouchCallout="none",r.touchAction=a.drag===!0?"none":`pan-${a.drag==="x"?"y":"x"}`),a.tabIndex===void 0&&(a.onTap||a.onTapStart||a.whileTap)&&(o.tabIndex=0),o.style=r,o}const Pv=()=>({...vh(),attrs:{}});function cx(a,l,o,r){const c=Z.useMemo(()=>{const d=Pv();return Rv(d,l,Nv(r),a.transformTemplate,a.style),{...d.attrs,style:{...d.style}}},[l]);if(a.style){const d={};Fv(d,a.style,a),c.style={...d,...c.style}}return c}const fx=["animate","circle","defs","desc","ellipse","g","image","line","filter","marker","mask","metadata","path","pattern","polygon","polyline","rect","stop","switch","symbol","svg","text","tspan","use","view"];function Sh(a){return typeof a!="string"||a.includes("-")?!1:!!(fx.indexOf(a)>-1||/[A-Z]/u.test(a))}function hx(a,l,o,{latestValues:r},c,d=!1,h){const v=(h??Sh(a)?cx:rx)(l,r,c,a),S=ax(l,typeof a=="string",d),p=a!==Z.Fragment?{...S,...v,ref:o}:{},{children:g}=l,T=Z.useMemo(()=>de(g)?g.get():g,[g]);return Z.createElement(a,{...p,children:T})}function dx({scrapeMotionValuesFromProps:a,createRenderState:l},o,r,c){return{latestValues:mx(o,r,c,a),renderState:l()}}function mx(a,l,o,r){const c={},d=r(a,{});for(const T in d)c[T]=Ps(d[T]);let{initial:h,animate:m}=a;const v=ho(a),S=Sv(a);l&&S&&!v&&a.inherit!==!1&&(h===void 0&&(h=l.initial),m===void 0&&(m=l.animate));let p=o?o.initial===!1:!1;p=p||h===!1;const g=p?m:h;if(g&&typeof g!="boolean"&&!fo(g)){const T=Array.isArray(g)?g:[g];for(let O=0;O<T.length;O++){const N=uh(a,T[O]);if(N){const{transitionEnd:U,transition:_,...B}=N;for(const L in B){let Y=B[L];if(Array.isArray(Y)){const q=p?Y.length-1:0;Y=Y[q]}Y!==null&&(c[L]=Y)}for(const L in U)c[L]=U[L]}}}return c}const kv=a=>(l,o)=>{const r=Z.useContext(mo),c=Z.useContext(oo),d=()=>dx(a,l,r,c);return o?d():Zf(d)},yx=kv({scrapeMotionValuesFromProps:gh,createRenderState:vh}),gx=kv({scrapeMotionValuesFromProps:_v,createRenderState:Pv}),px=Symbol.for("motionComponentSymbol");function vx(a,l,o){const r=Z.useRef(o);Z.useInsertionEffect(()=>{r.current=o});const c=Z.useRef(null);return Z.useCallback(d=>{var m;d&&((m=a.onMount)==null||m.call(a,d)),l&&(d?l.mount(d):l.unmount());const h=r.current;if(typeof h=="function")if(d){const v=h(d);typeof v=="function"&&(c.current=v)}else c.current?(c.current(),c.current=null):h(d);else h&&(h.current=d)},[l])}const Wv=Z.createContext({});function Ga(a){return a&&typeof a=="object"&&Object.prototype.hasOwnProperty.call(a,"current")}function Sx(a,l,o,r,c,d){var Y,q;const{visualElement:h}=Z.useContext(mo),m=Z.useContext(Zv),v=Z.useContext(oo),S=Z.useContext(ph),p=S.reducedMotion,g=S.skipAnimations,T=Z.useRef(null),O=Z.useRef(!1);r=r||m.renderer,!T.current&&r&&(T.current=r(a,{visualState:l,parent:h,props:o,presenceContext:v,blockInitialAnimation:v?v.initial===!1:!1,reducedMotionConfig:p,skipAnimations:g,isSVG:d}),O.current&&T.current&&(T.current.manuallyAnimateOnMount=!0));const N=T.current,U=Z.useContext(Wv);N&&!N.projection&&c&&(N.type==="html"||N.type==="svg")&&Tx(T.current,o,c,U);const _=Z.useRef(!1);Z.useInsertionEffect(()=>{N&&_.current&&N.update(o,v)});const B=o[sv],L=Z.useRef(!!B&&typeof window<"u"&&!((Y=window.MotionHandoffIsComplete)!=null&&Y.call(window,B))&&((q=window.MotionHasOptimisedAnimation)==null?void 0:q.call(window,B)));return Kf(()=>{O.current=!0,N&&(_.current=!0,window.MotionIsMounted=!0,N.updateFeatures(),N.scheduleRenderMicrotask(),L.current&&N.animationState&&N.animationState.animateChanges())}),Z.useEffect(()=>{N&&(!L.current&&N.animationState&&N.animationState.animateChanges(),L.current&&(queueMicrotask(()=>{var $;($=window.MotionHandoffMarkAsComplete)==null||$.call(window,B)}),L.current=!1),N.enteringChildren=void 0)}),N}function Tx(a,l,o,r){const{layoutId:c,layout:d,drag:h,dragConstraints:m,layoutScroll:v,layoutRoot:S,layoutAnchor:p,layoutCrossfade:g}=l;a.projection=new o(a.latestValues,l["data-framer-portal-id"]?void 0:Iv(a.parent)),a.projection.setOptions({layoutId:c,layout:d,alwaysMeasureLayout:!!h||m&&Ga(m),visualElement:a,animationType:typeof d=="string"?d:"both",initialPromotionConfig:r,crossfade:g,layoutScroll:v,layoutRoot:S,layoutAnchor:p})}function Iv(a){if(a)return a.options.allowProjection!==!1?a.projection:Iv(a.parent)}function mf(a,{forwardMotionProps:l=!1,type:o}={},r,c){r&&ex(r);const d=o?o==="svg":Sh(a),h=d?gx:yx;function m(S,p){let g;const T={...Z.useContext(ph),...S,layoutId:bx(S)},{isStatic:O}=T,N=ux(S),U=h(S,O);if(!O&&typeof window<"u"){Ex();const _=Ax(T);g=_.MeasureLayout,N.visualElement=Sx(a,U,T,c,_.ProjectionNode,d)}return K.jsxs(mo.Provider,{value:N,children:[g&&N.visualElement?K.jsx(g,{visualElement:N.visualElement,...T}):null,hx(a,S,vx(U,N.visualElement,p),U,O,l,d)]})}m.displayName=`motion.${typeof a=="string"?a:`create(${a.displayName??a.name??""})`}`;const v=Z.forwardRef(m);return v[px]=a,v}function bx({layoutId:a}){const l=Z.useContext(Qf).id;return l&&a!==void 0?l+"-"+a:a}function Ex(a,l){Z.useContext(Zv).strict}function Ax(a){const l=Kv(),{drag:o,layout:r}=l;if(!o&&!r)return{};const c={...o,...r};return{MeasureLayout:o!=null&&o.isEnabled(a)||r!=null&&r.isEnabled(a)?c.MeasureLayout:void 0,ProjectionNode:c.ProjectionNode}}function xx(a,l){if(typeof Proxy>"u")return mf;const o=new Map,r=(d,h)=>mf(d,h,a,l),c=(d,h)=>r(d,h);return new Proxy(c,{get:(d,h)=>h==="create"?r:(o.has(h)||o.set(h,mf(h,void 0,a,l)),o.get(h))})}const Mx=(a,l)=>l.isSVG??Sh(a)?new t2(l):new FA(l,{allowProjection:a!==Z.Fragment});class Dx extends Ti{constructor(l){super(l),l.animationState||(l.animationState=l2(l))}updateAnimationControlsSubscription(){const{animate:l}=this.node.getProps();fo(l)&&(this.unmountControls=l.subscribe(this.node))}mount(){this.updateAnimationControlsSubscription()}update(){const{animate:l}=this.node.getProps(),{animate:o}=this.node.prevProps||{};l!==o&&this.updateAnimationControlsSubscription()}unmount(){var l;this.node.animationState.reset(),(l=this.unmountControls)==null||l.call(this)}}let Cx=0;class Ox extends Ti{constructor(){super(...arguments),this.id=Cx++,this.isExitComplete=!1}update(){var d;if(!this.node.presenceContext)return;const{isPresent:l,onExitComplete:o}=this.node.presenceContext,{isPresent:r}=this.node.prevPresenceContext||{};if(!this.node.animationState||l===r)return;if(l&&r===!1){if(this.isExitComplete){const{initial:h,custom:m}=this.node.getProps();if(typeof h=="string"||typeof h=="object"&&h!==null&&!Array.isArray(h)){const v=ki(this.node,h,m);if(v){const{transition:S,transitionEnd:p,...g}=v;for(const T in g)(d=this.node.getValue(T))==null||d.jump(g[T])}}this.node.animationState.reset(),this.node.animationState.animateChanges()}else this.node.animationState.setActive("exit",!1);this.isExitComplete=!1;return}const c=this.node.animationState.setActive("exit",!l);o&&!l&&c.then(()=>{this.isExitComplete=!0,o(this.id)})}mount(){const{register:l,onExitComplete:o}=this.node.presenceContext||{};o&&o(this.id),l&&(this.unmount=l(this.id))}unmount(){}}const Rx={animation:{Feature:Dx},exit:{Feature:Ox}};function su(a){return{point:{x:a.pageX,y:a.pageY}}}const zx=a=>l=>ch(l)&&a(l,su(l));function Il(a,l,o,r){return nu(a,l,zx(o),r)}const $v=({current:a})=>a?a.ownerDocument.defaultView:null,o0=(a,l)=>Math.abs(a-l);function Nx(a,l){const o=o0(a.x,l.x),r=o0(a.y,l.y);return Math.sqrt(o**2+r**2)}const r0=new Set(["auto","scroll"]);class t1{constructor(l,o,{transformPagePoint:r,contextWindow:c=window,dragSnapToOrigin:d=!1,distanceThreshold:h=3,element:m}={}){if(this.startEvent=null,this.lastMoveEvent=null,this.lastMoveEventInfo=null,this.lastRawMoveEventInfo=null,this.handlers={},this.contextWindow=window,this.scrollPositions=new Map,this.removeScrollListeners=null,this.onElementScroll=N=>{this.handleScroll(N.target)},this.onWindowScroll=()=>{this.handleScroll(window)},this.updatePoint=()=>{if(!(this.lastMoveEvent&&this.lastMoveEventInfo))return;this.lastRawMoveEventInfo&&(this.lastMoveEventInfo=qs(this.lastRawMoveEventInfo,this.transformPagePoint));const N=yf(this.lastMoveEventInfo,this.history),U=this.startEvent!==null,_=Nx(N.offset,{x:0,y:0})>=this.distanceThreshold;if(!U&&!_)return;const{point:B}=N,{timestamp:L}=he;this.history.push({...B,timestamp:L});const{onStart:Y,onMove:q}=this.handlers;U||(Y&&Y(this.lastMoveEvent,N),this.startEvent=this.lastMoveEvent),q&&q(this.lastMoveEvent,N)},this.handlePointerMove=(N,U)=>{this.lastMoveEvent=N,this.lastRawMoveEventInfo=U,this.lastMoveEventInfo=qs(U,this.transformPagePoint),wt.update(this.updatePoint,!0)},this.handlePointerUp=(N,U)=>{this.end();const{onEnd:_,onSessionEnd:B,resumeAnimation:L}=this.handlers;if((this.dragSnapToOrigin||!this.startEvent)&&L&&L(),!(this.lastMoveEvent&&this.lastMoveEventInfo))return;const Y=yf(N.type==="pointercancel"?this.lastMoveEventInfo:qs(U,this.transformPagePoint),this.history);this.startEvent&&_&&_(N,Y),B&&B(N,Y)},!ch(l))return;this.dragSnapToOrigin=d,this.handlers=o,this.transformPagePoint=r,this.distanceThreshold=h,this.contextWindow=c||window;const v=su(l),S=qs(v,this.transformPagePoint),{point:p}=S,{timestamp:g}=he;this.history=[{...p,timestamp:g}];const{onSessionStart:T}=o;T&&T(l,yf(S,this.history));const O={passive:!0,capture:!0};this.removeListeners=au(Il(this.contextWindow,"pointermove",this.handlePointerMove,O),Il(this.contextWindow,"pointerup",this.handlePointerUp,O),Il(this.contextWindow,"pointercancel",this.handlePointerUp,O)),m&&this.startScrollTracking(m)}startScrollTracking(l){let o=l.parentElement;for(;o;){const r=getComputedStyle(o);(r0.has(r.overflowX)||r0.has(r.overflowY))&&this.scrollPositions.set(o,{x:o.scrollLeft,y:o.scrollTop}),o=o.parentElement}this.scrollPositions.set(window,{x:window.scrollX,y:window.scrollY}),window.addEventListener("scroll",this.onElementScroll,{capture:!0}),window.addEventListener("scroll",this.onWindowScroll),this.removeScrollListeners=()=>{window.removeEventListener("scroll",this.onElementScroll,{capture:!0}),window.removeEventListener("scroll",this.onWindowScroll)}}handleScroll(l){const o=this.scrollPositions.get(l);if(!o)return;const r=l===window,c=r?{x:window.scrollX,y:window.scrollY}:{x:l.scrollLeft,y:l.scrollTop},d={x:c.x-o.x,y:c.y-o.y};d.x===0&&d.y===0||(r?this.lastMoveEventInfo&&(this.lastMoveEventInfo.point.x+=d.x,this.lastMoveEventInfo.point.y+=d.y):this.history.length>0&&(this.history[0].x-=d.x,this.history[0].y-=d.y),this.scrollPositions.set(l,c),wt.update(this.updatePoint,!0))}updateHandlers(l){this.handlers=l}end(){this.removeListeners&&this.removeListeners(),this.removeScrollListeners&&this.removeScrollListeners(),this.scrollPositions.clear(),Si(this.updatePoint)}}function qs(a,l){return l?{point:l(a.point)}:a}function c0(a,l){return{x:a.x-l.x,y:a.y-l.y}}function yf({point:a},l){return{point:a,delta:c0(a,e1(l)),offset:c0(a,_x(l)),velocity:Vx(l,.1)}}function _x(a){return a[0]}function e1(a){return a[a.length-1]}function Vx(a,l){if(a.length<2)return{x:0,y:0};let o=a.length-1,r=null;const c=e1(a);for(;o>=0&&(r=a[o],!(c.timestamp-r.timestamp>He(l)));)o--;if(!r)return{x:0,y:0};r===a[0]&&a.length>2&&c.timestamp-r.timestamp>He(l)*2&&(r=a[1]);const d=Fe(c.timestamp-r.timestamp);if(d===0)return{x:0,y:0};const h={x:(c.x-r.x)/d,y:(c.y-r.y)/d};return h.x===1/0&&(h.x=0),h.y===1/0&&(h.y=0),h}function wx(a,{min:l,max:o},r){return l!==void 0&&a<l?a=r?Vt(l,a,r.min):Math.max(a,l):o!==void 0&&a>o&&(a=r?Vt(o,a,r.max):Math.min(a,o)),a}function f0(a,l,o){return{min:l!==void 0?a.min+l:void 0,max:o!==void 0?a.max+o-(a.max-a.min):void 0}}function Ux(a,{top:l,left:o,bottom:r,right:c}){return{x:f0(a.x,o,c),y:f0(a.y,l,r)}}function h0(a,l){let o=l.min-a.min,r=l.max-a.max;return l.max-l.min<a.max-a.min&&([o,r]=[r,o]),{min:o,max:r}}function Bx(a,l){return{x:h0(a.x,l.x),y:h0(a.y,l.y)}}function jx(a,l){let o=.5;const r=Te(a),c=Te(l);return c>r?o=$l(l.min,l.max-r,a.min):r>c&&(o=$l(a.min,a.max-c,l.min)),An(0,1,o)}function Hx(a,l){const o={};return l.min!==void 0&&(o.min=l.min-a.min),l.max!==void 0&&(o.max=l.max-a.min),o}const qf=.35;function Lx(a=qf){return a===!1?a=0:a===!0&&(a=qf),{x:d0(a,"left","right"),y:d0(a,"top","bottom")}}function d0(a,l,o){return{min:m0(a,l),max:m0(a,o)}}function m0(a,l){return typeof a=="number"?a:a[l]||0}const Yx=new WeakMap;class qx{constructor(l){this.openDragLock=null,this.isDragging=!1,this.currentDirection=null,this.originPoint={x:0,y:0},this.constraints=!1,this.hasMutatedConstraints=!1,this.elastic=kt(),this.latestPointerEvent=null,this.latestPanInfo=null,this.visualElement=l}start(l,{snapToCursor:o=!1,distanceThreshold:r}={}){const{presenceContext:c}=this.visualElement;if(c&&c.isPresent===!1)return;const d=g=>{o&&this.snapToCursor(su(g).point),this.stopAnimation()},h=(g,T)=>{const{drag:O,dragPropagation:N,onDragStart:U}=this.getProps();if(O&&!N&&(this.openDragLock&&this.openDragLock(),this.openDragLock=mA(O),!this.openDragLock))return;this.latestPointerEvent=g,this.latestPanInfo=T,this.isDragging=!0,this.currentDirection=null,this.resolveConstraints(),this.visualElement.projection&&(this.visualElement.projection.isAnimationBlocked=!0,this.visualElement.projection.target=void 0),Tn(B=>{let L=this.getAxisMotionValue(B).get()||0;if(En.test(L)){const{projection:Y}=this.visualElement;if(Y&&Y.layout){const q=Y.layout.layoutBox[B];q&&(L=Te(q)*(parseFloat(L)/100))}}this.originPoint[B]=L}),U&&wt.update(()=>U(g,T),!1,!0),_f(this.visualElement,"transform");const{animationState:_}=this.visualElement;_&&_.setActive("whileDrag",!0)},m=(g,T)=>{this.latestPointerEvent=g,this.latestPanInfo=T;const{dragPropagation:O,dragDirectionLock:N,onDirectionLock:U,onDrag:_}=this.getProps();if(!O&&!this.openDragLock)return;const{offset:B}=T;if(N&&this.currentDirection===null){this.currentDirection=Xx(B),this.currentDirection!==null&&U&&U(this.currentDirection);return}this.updateAxis("x",T.point,B),this.updateAxis("y",T.point,B),this.visualElement.render(),_&&wt.update(()=>_(g,T),!1,!0)},v=(g,T)=>{this.latestPointerEvent=g,this.latestPanInfo=T,this.stop(g,T),this.latestPointerEvent=null,this.latestPanInfo=null},S=()=>{const{dragSnapToOrigin:g}=this.getProps();(g||this.constraints)&&this.startAnimation({x:0,y:0})},{dragSnapToOrigin:p}=this.getProps();this.panSession=new t1(l,{onSessionStart:d,onStart:h,onMove:m,onSessionEnd:v,resumeAnimation:S},{transformPagePoint:this.visualElement.getTransformPagePoint(),dragSnapToOrigin:p,distanceThreshold:r,contextWindow:$v(this.visualElement),element:this.visualElement.current})}stop(l,o){const r=l||this.latestPointerEvent,c=o||this.latestPanInfo,d=this.isDragging;if(this.cancel(),!d||!c||!r)return;const{velocity:h}=c;this.startAnimation(h);const{onDragEnd:m}=this.getProps();m&&wt.postRender(()=>m(r,c))}cancel(){this.isDragging=!1;const{projection:l,animationState:o}=this.visualElement;l&&(l.isAnimationBlocked=!1),this.endPanSession();const{dragPropagation:r}=this.getProps();!r&&this.openDragLock&&(this.openDragLock(),this.openDragLock=null),o&&o.setActive("whileDrag",!1)}endPanSession(){this.panSession&&this.panSession.end(),this.panSession=void 0}updateAxis(l,o,r){const{drag:c}=this.getProps();if(!r||!Gs(l,c,this.currentDirection))return;const d=this.getAxisMotionValue(l);let h=this.originPoint[l]+r[l];this.constraints&&this.constraints[l]&&(h=wx(h,this.constraints[l],this.elastic[l])),d.set(h)}resolveConstraints(){var d;const{dragConstraints:l,dragElastic:o}=this.getProps(),r=this.visualElement.projection&&!this.visualElement.projection.layout?this.visualElement.projection.measure(!1):(d=this.visualElement.projection)==null?void 0:d.layout,c=this.constraints;l&&Ga(l)?this.constraints||(this.constraints=this.resolveRefConstraints()):l&&r?this.constraints=Ux(r.layoutBox,l):this.constraints=!1,this.elastic=Lx(o),c!==this.constraints&&!Ga(l)&&r&&this.constraints&&!this.hasMutatedConstraints&&Tn(h=>{this.constraints!==!1&&this.getAxisMotionValue(h)&&(this.constraints[h]=Hx(r.layoutBox[h],this.constraints[h]))})}resolveRefConstraints(){const{dragConstraints:l,onMeasureDragConstraints:o}=this.getProps();if(!l||!Ga(l))return!1;const r=l.current,{projection:c}=this.visualElement;if(!c||!c.layout)return!1;c.root&&(c.root.scroll=void 0,c.root.updateScroll());const d=GA(r,c.root,this.visualElement.getTransformPagePoint());let h=Bx(c.layout.layoutBox,d);if(o){const m=o(LA(h));this.hasMutatedConstraints=!!m,m&&(h=Av(m))}return h}startAnimation(l){const{drag:o,dragMomentum:r,dragElastic:c,dragTransition:d,dragSnapToOrigin:h,onDragTransitionEnd:m}=this.getProps(),v=this.constraints||{},S=Tn(p=>{if(!Gs(p,o,this.currentDirection))return;let g=v&&v[p]||{};(h===!0||h===p)&&(g={min:0,max:0});const T=c?200:1e6,O=c?40:1e7,N={type:"inertia",velocity:r?l[p]:0,bounceStiffness:T,bounceDamping:O,timeConstant:750,restDelta:1,restSpeed:10,...d,...g};return this.startAxisValueAnimation(p,N)});return Promise.all(S).then(m)}startAxisValueAnimation(l,o){const r=this.getAxisMotionValue(l);return _f(this.visualElement,l),r.start(lh(l,r,0,o,this.visualElement,!1))}stopAnimation(){Tn(l=>this.getAxisMotionValue(l).stop())}getAxisMotionValue(l){const o=`_drag${l.toUpperCase()}`,c=this.visualElement.getProps()[o];return c||this.visualElement.getValue(l,this.visualElement.latestValues[l]??0)}snapToCursor(l){Tn(o=>{const{drag:r}=this.getProps();if(!Gs(o,r,this.currentDirection))return;const{projection:c}=this.visualElement,d=this.getAxisMotionValue(o);if(c&&c.layout){const{min:h,max:m}=c.layout.layoutBox[o],v=d.get()||0;d.set(l[o]-Vt(h,m,.5)+v)}})}scalePositionWithinConstraints(){if(!this.visualElement.current)return;const{drag:l,dragConstraints:o}=this.getProps(),{projection:r}=this.visualElement;if(!Ga(o)||!r||!this.constraints)return;this.stopAnimation();const c={x:0,y:0};Tn(h=>{const m=this.getAxisMotionValue(h);if(m&&this.constraints!==!1){const v=m.get();c[h]=jx({min:v,max:v},this.constraints[h])}});const{transformTemplate:d}=this.visualElement.getProps();this.visualElement.current.style.transform=d?d({},""):"none",r.root&&r.root.updateScroll(),r.updateLayout(),this.constraints=!1,this.resolveConstraints(),Tn(h=>{if(!Gs(h,l,null))return;const m=this.getAxisMotionValue(h),{min:v,max:S}=this.constraints[h];m.set(Vt(v,S,c[h]))}),this.visualElement.render()}addListeners(){if(!this.visualElement.current)return;Yx.set(this.visualElement,this);const l=this.visualElement.current,o=Il(l,"pointerdown",S=>{const{drag:p,dragListener:g=!0}=this.getProps(),T=S.target,O=T!==l&&TA(T);p&&g&&!O&&this.start(S)});let r;const c=()=>{const{dragConstraints:S}=this.getProps();Ga(S)&&S.current&&(this.constraints=this.resolveRefConstraints(),r||(r=Gx(l,S.current,()=>this.scalePositionWithinConstraints())))},{projection:d}=this.visualElement,h=d.addEventListener("measure",c);d&&!d.layout&&(d.root&&d.root.updateScroll(),d.updateLayout()),wt.read(c);const m=nu(window,"resize",()=>this.scalePositionWithinConstraints()),v=d.addEventListener("didUpdate",(({delta:S,hasLayoutChanged:p})=>{this.isDragging&&p&&(Tn(g=>{const T=this.getAxisMotionValue(g);T&&(this.originPoint[g]+=S[g].translate,T.set(T.get()+S[g].translate))}),this.visualElement.render())}));return()=>{m(),o(),h(),v&&v(),r&&r()}}getProps(){const l=this.visualElement.getProps(),{drag:o=!1,dragDirectionLock:r=!1,dragPropagation:c=!1,dragConstraints:d=!1,dragElastic:h=qf,dragMomentum:m=!0}=l;return{...l,drag:o,dragDirectionLock:r,dragPropagation:c,dragConstraints:d,dragElastic:h,dragMomentum:m}}}function y0(a){let l=!0;return()=>{if(l){l=!1;return}a()}}function Gx(a,l,o){const r=Ep(a,y0(o)),c=Ep(l,y0(o));return()=>{r(),c()}}function Gs(a,l,o){return(l===!0||l===a)&&(o===null||o===a)}function Xx(a,l=10){let o=null;return Math.abs(a.y)>l?o="y":Math.abs(a.x)>l&&(o="x"),o}class Qx extends Ti{constructor(l){super(l),this.removeGroupControls=Pe,this.removeListeners=Pe,this.controls=new qx(l)}mount(){const{dragControls:l}=this.node.getProps();l&&(this.removeGroupControls=l.subscribe(this.controls)),this.removeListeners=this.controls.addListeners()||Pe}update(){const{dragControls:l}=this.node.getProps(),{dragControls:o}=this.node.prevProps||{};l!==o&&(this.removeGroupControls(),l&&(this.removeGroupControls=l.subscribe(this.controls)))}unmount(){this.removeGroupControls(),this.removeListeners(),this.controls.isDragging||this.controls.endPanSession()}}const gf=a=>(l,o)=>{a&&wt.update(()=>a(l,o),!1,!0)};class Zx extends Ti{constructor(){super(...arguments),this.removePointerDownListener=Pe}onPointerDown(l){this.session=new t1(l,this.createPanHandlers(),{transformPagePoint:this.node.getTransformPagePoint(),contextWindow:$v(this.node)})}createPanHandlers(){const{onPanSessionStart:l,onPanStart:o,onPan:r,onPanEnd:c}=this.node.getProps();return{onSessionStart:gf(l),onStart:gf(o),onMove:gf(r),onEnd:(d,h)=>{delete this.session,c&&wt.postRender(()=>c(d,h))}}}mount(){this.removePointerDownListener=Il(this.node.current,"pointerdown",l=>this.onPointerDown(l))}update(){this.session&&this.session.updateHandlers(this.createPanHandlers())}unmount(){this.removePointerDownListener(),this.session&&this.session.end()}}let pf=!1;class Kx extends Z.Component{componentDidMount(){const{visualElement:l,layoutGroup:o,switchLayoutGroup:r,layoutId:c}=this.props,{projection:d}=l;d&&(o.group&&o.group.add(d),r&&r.register&&c&&r.register(d),pf&&d.root.didUpdate(),d.addEventListener("animationComplete",()=>{this.safeToRemove()}),d.setOptions({...d.options,layoutDependency:this.props.layoutDependency,onExitComplete:()=>this.safeToRemove()})),ks.hasEverUpdated=!0}getSnapshotBeforeUpdate(l){const{layoutDependency:o,visualElement:r,drag:c,isPresent:d}=this.props,{projection:h}=r;return h&&(h.isPresent=d,l.layoutDependency!==o&&h.setOptions({...h.options,layoutDependency:o}),pf=!0,c||l.layoutDependency!==o||o===void 0||l.isPresent!==d?h.willUpdate():this.safeToRemove(),l.isPresent!==d&&(d?h.promote():h.relegate()||wt.postRender(()=>{const m=h.getStack();(!m||!m.members.length)&&this.safeToRemove()}))),null}componentDidUpdate(){const{visualElement:l,layoutAnchor:o}=this.props,{projection:r}=l;r&&(r.options.layoutAnchor=o,r.root.didUpdate(),rh.postRender(()=>{!r.currentAnimation&&r.isLead()&&this.safeToRemove()}))}componentWillUnmount(){const{visualElement:l,layoutGroup:o,switchLayoutGroup:r}=this.props,{projection:c}=l;pf=!0,c&&(c.scheduleCheckAfterUnmount(),o&&o.group&&o.group.remove(c),r&&r.deregister&&r.deregister(c))}safeToRemove(){const{safeToRemove:l}=this.props;l&&l()}render(){return null}}function n1(a){const[l,o]=Qv(),r=Z.useContext(Qf);return K.jsx(Kx,{...a,layoutGroup:r,switchLayoutGroup:Z.useContext(Wv),isPresent:l,safeToRemove:o})}const Jx={pan:{Feature:Zx},drag:{Feature:Qx,ProjectionNode:Xv,MeasureLayout:n1}};function g0(a,l,o){const{props:r}=a;a.animationState&&r.whileHover&&a.animationState.setActive("whileHover",o==="Start");const c="onHover"+o,d=r[c];d&&wt.postRender(()=>d(l,su(l)))}class Fx extends Ti{mount(){const{current:l}=this.node;l&&(this.unmount=gA(l,(o,r)=>(g0(this.node,r,"Start"),c=>g0(this.node,c,"End"))))}unmount(){}}class Px extends Ti{constructor(){super(...arguments),this.isActive=!1}onFocus(){let l=!1;try{l=this.node.current.matches(":focus-visible")}catch{l=!0}!l||!this.node.animationState||(this.node.animationState.setActive("whileFocus",!0),this.isActive=!0)}onBlur(){!this.isActive||!this.node.animationState||(this.node.animationState.setActive("whileFocus",!1),this.isActive=!1)}mount(){this.unmount=au(nu(this.node.current,"focus",()=>this.onFocus()),nu(this.node.current,"blur",()=>this.onBlur()))}unmount(){}}function p0(a,l,o){const{props:r}=a;if(a.current instanceof HTMLButtonElement&&a.current.disabled)return;a.animationState&&r.whileTap&&a.animationState.setActive("whileTap",o==="Start");const c="onTap"+(o==="End"?"":o),d=r[c];d&&wt.postRender(()=>d(l,su(l)))}class kx extends Ti{mount(){const{current:l}=this.node;if(!l)return;const{globalTapTarget:o,propagate:r}=this.node.props;this.unmount=EA(l,(c,d)=>(p0(this.node,d,"Start"),(h,{success:m})=>p0(this.node,h,m?"End":"Cancel")),{useGlobalTarget:o,stopPropagation:(r==null?void 0:r.tap)===!1})}unmount(){}}const Gf=new WeakMap,vf=new WeakMap,Wx=a=>{const l=Gf.get(a.target);l&&l(a)},Ix=a=>{a.forEach(Wx)};function $x({root:a,...l}){const o=a||document;vf.has(o)||vf.set(o,{});const r=vf.get(o),c=JSON.stringify(l);return r[c]||(r[c]=new IntersectionObserver(Ix,{root:a,...l})),r[c]}function t3(a,l,o){const r=$x(l);return Gf.set(a,o),r.observe(a),()=>{Gf.delete(a),r.unobserve(a)}}const e3={some:0,all:1};class n3 extends Ti{constructor(){super(...arguments),this.hasEnteredView=!1,this.isInView=!1}startObserver(){var v;(v=this.stopObserver)==null||v.call(this);const{viewport:l={}}=this.node.getProps(),{root:o,margin:r,amount:c="some",once:d}=l,h={root:o?o.current:void 0,rootMargin:r,threshold:typeof c=="number"?c:e3[c]},m=S=>{const{isIntersecting:p}=S;if(this.isInView===p||(this.isInView=p,d&&!p&&this.hasEnteredView))return;p&&(this.hasEnteredView=!0),this.node.animationState&&this.node.animationState.setActive("whileInView",p);const{onViewportEnter:g,onViewportLeave:T}=this.node.getProps(),O=p?g:T;O&&O(S)};this.stopObserver=t3(this.node.current,h,m)}mount(){this.startObserver()}update(){if(typeof IntersectionObserver>"u")return;const{props:l,prevProps:o}=this.node;["amount","margin","root"].some(i3(l,o))&&this.startObserver()}unmount(){var l;(l=this.stopObserver)==null||l.call(this),this.hasEnteredView=!1,this.isInView=!1}}function i3({viewport:a={}},{viewport:l={}}={}){return o=>a[o]!==l[o]}const a3={inView:{Feature:n3},tap:{Feature:kx},focus:{Feature:Px},hover:{Feature:Fx}},l3={layout:{ProjectionNode:Xv,MeasureLayout:n1}},u3={...Rx,...a3,...Jx,...l3},Th=xx(u3,Mx);function bh(){!mh.current&&Tv();const[a]=Z.useState(io.current);return a}
 
+// 回憶紀錄｜在各張照片的 note: "" 裡填入內容。
 const v0 = [{
     id: "hallway",
     title: "リトルナイトメア 2",
@@ -87,13 +88,16 @@ const v0 = [{
     tint: "#b39a70",
     photos: [{
       src: pageMedia.covers.hallway,
-      alt: "リトルナイトメア II"
+      alt: "リトルナイトメア II",
+      note: ""
     }, {
       src: "images/hallway.webp",
-      alt: "廊下の奥に見える灯り"
+      alt: "廊下の奥に見える灯り",
+      note: ""
     }, {
       src: "images/boiler.webp",
-      alt: "薄暗い機械室"
+      alt: "薄暗い機械室",
+      note: ""
     }]
   }, {
     id: "woods",
@@ -104,13 +108,16 @@ const v0 = [{
     tint: "#799786",
     photos: [{
       src: pageMedia.covers.woods,
-      alt: "リトルナイトメア III"
+      alt: "リトルナイトメア III",
+      note: ""
     }, {
       src: "images/woods.webp",
-      alt: "霧に包まれた森"
+      alt: "霧に包まれた森",
+      note: ""
     }, {
       src: "images/hallway.webp",
-      alt: "森の先にある通路"
+      alt: "森の先にある通路",
+      note: ""
     }]
   }, {
     id: "boiler",
@@ -121,13 +128,16 @@ const v0 = [{
     tint: "#64909e",
     photos: [{
       src: pageMedia.covers.boiler,
-      alt: "DLC バックステージ"
+      alt: "DLC バックステージ",
+      note: ""
     }, {
       src: "images/boiler.webp",
-      alt: "ボイラー室の配管"
+      alt: "ボイラー室の配管",
+      note: ""
     }, {
       src: "images/attic.webp",
-      alt: "奥に差し込む光"
+      alt: "奥に差し込む光",
+      note: ""
     }]
   }, {
     id: "attic",
@@ -138,13 +148,16 @@ const v0 = [{
     tint: "#8299b0",
     photos: [{
       src: pageMedia.covers.attic,
-      alt: "DLC 海岸"
+      alt: "DLC 海岸",
+      note: ""
     }, {
       src: "images/attic.webp",
-      alt: "屋根裏の灯り"
+      alt: "屋根裏の灯り",
+      note: ""
     }, {
       src: "images/woods.webp",
-      alt: "窓の向こうの森"
+      alt: "窓の向こうの森",
+      note: ""
     }]
   }],
   iu = a => crtAssets[a] ?? a;
@@ -186,17 +199,11 @@ function r3({
 }) {
   const [c, d] = Z.useState(0),
     v = a?.photos?.length ?? 0;
+  const photo = a?.photos?.[c];
+  const photoDialog = Z.useRef(null);
   function S(T) {
     const O = c + T;
     l || O < 0 || O >= v || d(O);
-  }
-  function p(T) {
-    const O = a?.photos?.[T];
-    return O ? K.jsx("img", {
-      className: "h-full w-full object-contain",
-      src: iu(O.src),
-      alt: O.alt
-    }) : null;
   }
   return K.jsxs("div", {
     className: "tv mx-auto w-full max-w-[590px]",
@@ -211,10 +218,33 @@ function r3({
           className: "screen-bezel min-w-0",
           children: K.jsxs("div", {
             className: "screen relative isolate aspect-[4/3] overflow-hidden bg-[#0a151e]",
-            children: [a && K.jsx("div", {
-              className: "absolute inset-0",
-              children: p(c)
-            }, c), a ? K.jsx(s3, {
+            children: [photo && K.jsx("button", {
+              key: c,
+              type: "button",
+              "aria-label": "写真を拡大",
+              disabled: l,
+              onClick: () => photoDialog.current?.showModal(),
+              style: {
+                position: "absolute",
+                inset: 0,
+                width: "100%",
+                height: "100%",
+                padding: 0,
+                border: 0,
+                background: "transparent",
+                cursor: "zoom-in"
+              },
+              children: K.jsx("img", {
+                style: {
+                  display: "block",
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover"
+                },
+                src: iu(photo.src),
+                alt: photo.alt
+              })
+            }), a ? K.jsx(s3, {
               switching: l
             }) : K.jsx("div", {
               className: "idle-static absolute inset-0",
@@ -259,6 +289,92 @@ function r3({
       className: "tv-feet",
       "aria-hidden": "true",
       children: [K.jsx("i", {}), K.jsx("i", {})]
+    }), photo && K.jsxs("dialog", {
+      ref: photoDialog,
+      className: "crt-photo-dialog",
+      "aria-label": photo.alt || "写真",
+      onClick: event => {
+        if (event.target === event.currentTarget) {
+          const bounds = event.currentTarget.getBoundingClientRect();
+          if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) {
+            event.currentTarget.close();
+          }
+        }
+      },
+      style: {
+        position: "fixed",
+        inset: 0,
+        margin: "auto",
+        width: "min(920px, calc(100vw - 24px))",
+        maxWidth: "none",
+        maxHeight: "calc(100dvh - 24px)",
+        overflow: "auto",
+        padding: 0,
+        background: "#101b24",
+        color: "#edf2f5",
+        border: "1px solid #59636a",
+        borderRadius: "12px"
+      },
+      children: [K.jsx("style", {
+        children: ".crt-photo-dialog::backdrop { background: rgba(0, 0, 0, .84); }"
+      }), K.jsx("div", {
+        style: {
+          display: "flex",
+          justifyContent: "flex-end",
+          padding: "8px 12px"
+        },
+        children: K.jsx("button", {
+          type: "button",
+          autoFocus: true,
+          "aria-label": "閉じる",
+          onClick: () => photoDialog.current?.close(),
+          style: {
+            display: "grid",
+            placeItems: "center",
+            width: 38,
+            height: 38,
+            borderRadius: "50%",
+            border: "1px solid #59636a",
+            background: "transparent",
+            color: "inherit",
+            fontSize: 24,
+            cursor: "pointer"
+          },
+          children: "×"
+        })
+      }), K.jsx("img", {
+        src: iu(photo.src),
+        alt: photo.alt,
+        style: {
+          display: "block",
+          width: "100%",
+          height: "auto",
+          maxHeight: "68dvh",
+          objectFit: "contain",
+          background: "#080e14"
+        }
+      }), K.jsxs("section", {
+        style: {
+          padding: "16px 20px 20px",
+          borderTop: "1px solid #39464f"
+        },
+        children: [K.jsx("h2", {
+          style: {
+            margin: 0,
+            color: "#d7b77f",
+            fontSize: 16
+          },
+          children: "📝 思い出メモ"
+        }), K.jsx("p", {
+          style: {
+            margin: "8px 0 0",
+            lineHeight: 1.65,
+            whiteSpace: "pre-wrap",
+            overflowWrap: "anywhere"
+          },
+          children: photo.note || "まだ記録はありません。"
+        })]
+      })]
     }), K.jsxs("nav", {
       className: "media-nav mt-3 flex items-center justify-center gap-4",
       style: {
