@@ -268,6 +268,78 @@ function s3({
     })]
   });
 }
+function MemoryDetail({ photo, isVideo, renderMedia }) {
+  const [status, setStatus] = Z.useState("loading");
+  const markReady = () => setStatus("ready");
+  const loadHandlers = isVideo ? {
+    onLoadedData: markReady,
+    onPlaying: markReady
+  } : {
+    onLoad: async event => {
+      const image = event.currentTarget;
+      if (image.decode) await image.decode().catch(() => {});
+      markReady();
+    }
+  };
+
+  return K.jsxs(K.Fragment, {
+    children: [
+      renderMedia({
+        ...loadHandlers,
+        onError: () => setStatus("error"),
+        src: iu(photo.src),
+        alt: photo.alt,
+        style: {
+          display: "block",
+          width: "100%",
+          height: "auto",
+          maxHeight: "68dvh",
+          objectFit: "contain",
+          background: "#080e14"
+        }
+      }, true), status === "ready" ? K.jsxs("section", {
+        style: {
+          padding: "16px 20px 20px",
+          borderTop: "1px solid #39464f"
+        },
+        children: [K.jsxs("h2", {
+          style: {
+            margin: 0,
+            color: "#d7b77f",
+            fontSize: 16,
+            display: "flex",
+            alignItems: "center",
+            gap: 8
+          },
+          children: [K.jsxs("svg", {
+            width: 18,
+            height: 18,
+            viewBox: "0 0 24 24",
+            fill: "none",
+            stroke: "currentColor",
+            strokeWidth: 1.6,
+            strokeLinecap: "round",
+            strokeLinejoin: "round",
+            "aria-hidden": true,
+            children: [K.jsx("path", { d: "M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6" })]
+          }), "思い出メモ"]
+        }), K.jsx("p", {
+          style: {
+            margin: "8px 0 0",
+            lineHeight: 1.65,
+            whiteSpace: "pre-wrap",
+            overflowWrap: "anywhere"
+          },
+          children: photo.note || "まだ記録はありません。"
+        })]
+      }) : K.jsx("p", {
+        role: "status",
+        style: { margin: 0, padding: "16px 20px" },
+        children: status === "error" ? "読み込めませんでした。" : "読み込み中…"
+      })
+    ]
+  });
+}
 function r3({
   tape: a,
   switching: l,
@@ -277,6 +349,7 @@ function r3({
     v = a?.photos?.length ?? 0;
   const photo = a?.photos?.[c];
   const photoDialog = Z.useRef(null);
+  const [dialogOpen, setDialogOpen] = Z.useState(false);
   const isVideo = /\.mp4$/i.test(photo?.src ?? "");
 
   function renderMedia(props, enlarged = false) {
@@ -291,7 +364,7 @@ function r3({
       autoPlay: !enlarged,
       loop: !enlarged,
       controls: enlarged,
-      preload: enlarged ? "none" : "metadata"
+      preload: enlarged ? "auto" : "metadata"
     });
   }
   function S(T) {
@@ -315,7 +388,10 @@ function r3({
               type: "button",
               "aria-label": isVideo ? "映像を拡大" : "写真を拡大",
               disabled: l,
-              onClick: () => photoDialog.current?.showModal(),
+              onClick: () => {
+                photoDialog.current.showModal();
+                setDialogOpen(true);
+              },
               style: {
                 position: "absolute",
                 inset: 0,
@@ -386,7 +462,12 @@ function r3({
       ref: photoDialog,
       className: "crt-photo-dialog",
       "aria-label": photo.alt || (isVideo ? "映像" : "写真"),
-      onClose: event => event.currentTarget.querySelector("video")?.pause(),
+      onClose: event => {
+        if (!event.currentTarget.open) {
+          event.currentTarget.querySelector("video")?.pause();
+          setDialogOpen(false);
+        }
+      },
       onClick: event => {
         if (event.target === event.currentTarget) {
           const bounds = event.currentTarget.getBoundingClientRect();
@@ -477,53 +558,11 @@ function r3({
           },
           children: "×"
         })]
-      }), renderMedia({
+      }), dialogOpen && K.jsx(MemoryDetail, {
         key: c,
-        src: iu(photo.src),
-        alt: photo.alt,
-        style: {
-          display: "block",
-          width: "100%",
-          height: "auto",
-          maxHeight: "68dvh",
-          objectFit: "contain",
-          background: "#080e14"
-        }
-      }, true), K.jsxs("section", {
-        style: {
-          padding: "16px 20px 20px",
-          borderTop: "1px solid #39464f"
-        },
-        children: [K.jsxs("h2", {
-          style: {
-            margin: 0,
-            color: "#d7b77f",
-            fontSize: 16,
-            display: "flex",
-            alignItems: "center",
-            gap: 8
-          },
-          children: [K.jsxs("svg", {
-            width: 18,
-            height: 18,
-            viewBox: "0 0 24 24",
-            fill: "none",
-            stroke: "currentColor",
-            strokeWidth: 1.6,
-            strokeLinecap: "round",
-            strokeLinejoin: "round",
-            "aria-hidden": true,
-            children: [K.jsx("path", { d: "M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6" })]
-          }), "思い出メモ"]
-        }), K.jsx("p", {
-          style: {
-            margin: "8px 0 0",
-            lineHeight: 1.65,
-            whiteSpace: "pre-wrap",
-            overflowWrap: "anywhere"
-          },
-          children: photo.note || "まだ記録はありません。"
-        })]
+        photo,
+        isVideo,
+        renderMedia
       })]
     }), K.jsxs("nav", {
       className: "media-nav mt-3 flex items-center justify-center gap-4",
