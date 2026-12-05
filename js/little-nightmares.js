@@ -770,7 +770,7 @@ function h3() {
     className: "mx-auto w-full max-w-[1050px] px-4 pb-10 pt-7 sm:px-8 sm:pt-9",
     children: [K.jsx("header", {
       style: {
-        paddingTop: 12
+        paddingTop: 25
       },
       className: "mb-5 text-center sm:mb-6",
       children: K.jsxs("h1", {
