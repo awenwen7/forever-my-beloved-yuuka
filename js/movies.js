@@ -230,7 +230,7 @@ const movies = [
     year: 2022,
     director: "藤井道人",
     country: "日本",
-    genre: ["恋愛", "ドラマ"],
+    genre: ["ロマンス", "ドラマ"],
     duration: 124,
     category: ["watched"],
     poster: "images/movie-posters/the-last-10-years.webp",
