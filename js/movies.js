@@ -224,6 +224,19 @@ const movies = [
         watchedDate: "2026.01.05"
     },
     {
+    id: "the-last-10-years",
+    title: "余命10年",
+    originalTitle: "The Last 10 Years",
+    year: 2022,
+    director: "藤井道人",
+    country: "日本",
+    genre: ["恋愛", "ドラマ"],
+    duration: 124,
+    category: ["watched"],
+    poster: "images/movie-posters/the-last-10-years.webp",
+    watchedDate: "2026.02.05"
+    },
+    {
         id: "night-at-the-museum",
         title: "ナイト ミュージアム",
         originalTitle: "Night at the Museum",
